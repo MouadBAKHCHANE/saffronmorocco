@@ -1,9 +1,8 @@
-const VIAL_WEIGHTS = ["1g", "2g", "5g", "10g"] as const;
+const VIAL_WEIGHTS = ["2g", "5g", "10g"] as const;
 const POUCH_WEIGHTS = ["50g", "100g", "250g", "500g"] as const;
 
 const POUCH_IMAGE = "/images/pdt-pouch.png";
 export const VIAL_IMAGES = {
-  "1g": "/images/pdt2.webp",
   "2g": "/images/pdt-2g.png",
   "5g": "/images/pdt-5g.png",
   "10g": "/images/pdt-10g.png",
@@ -19,7 +18,7 @@ export function getProductImageForWeight(
   fallback: string
 ): string {
   const w = normalize(weight) as keyof typeof VIAL_IMAGES;
-  if (!w) return fallback || VIAL_IMAGES["1g"];
+  if (!w) return fallback || VIAL_IMAGES["2g"];
 
   if ((POUCH_WEIGHTS as readonly string[]).includes(w)) {
     return POUCH_IMAGE;
@@ -29,7 +28,7 @@ export function getProductImageForWeight(
     return VIAL_IMAGES[w];
   }
 
-  return fallback || VIAL_IMAGES["1g"];
+  return fallback || VIAL_IMAGES["2g"];
 }
 
 export function isPouchWeight(weight: string | undefined): boolean {

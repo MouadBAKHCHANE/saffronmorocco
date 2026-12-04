@@ -86,7 +86,7 @@ export default function SustainabilityCards() {
                     hover: { opacity: 0.3, scale: 1.1, rotate: -5 },
                   }}
                   transition={{ duration: 1, ease: "easeOut" }}
-                  className="absolute -top-2 -right-2 w-32 h-32 pointer-events-none"
+                  className="absolute -top-2 -end-2 w-32 h-32 pointer-events-none"
                 >
                   <img src={card.bgIcon} alt="" className="w-full h-full object-contain filter brightness-0" />
                 </motion.div>

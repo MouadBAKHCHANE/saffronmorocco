@@ -26,6 +26,7 @@ export const LOCALIZED_ROUTES = [
   "/tea",
   "/bundles",
   "/bulk",
+  "/business",
   "/contact",
   "/privacy",
   "/terms",

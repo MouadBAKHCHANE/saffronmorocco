@@ -229,7 +229,7 @@
    "rendered": "Saffron Threads"
   },
   "content": {
-   "rendered": "\n<div class=\"wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained\">\n\n\n<h2 class=\"wp-block-heading\">Product Details</h2>\n\n\n\n<p>Pure hand-picked threads. ISO 3632 Category I. Ideal for personal use and gifting.</p>\n\n\n\n<hr class=\"wp-block-separator has-alpha-channel-opacity\"/>\n\n\n\n<h3 class=\"wp-block-heading\">Why Choose Our Saffron?</h3>\n\n\n\n<ul class=\"wp-block-list\">\n<li>100% pure Moroccan saffron from Taliouine</li>\n<li>ISO 3632 Category I certified</li>\n<li>Hand-harvested by women of the Bakhchane Cooperative</li>\n<li>Lab-tested for color strength, aroma, and flavor</li>\n<li>No additives, no artificial coloring</li>\n</ul>\n\n\n\n<hr class=\"wp-block-separator has-alpha-channel-opacity\"/>\n\n\n\n<p class=\"has-large-font-size\"><strong>Price: $12.99</strong></p>\n\n\n</div>\n",
+   "rendered": "\n<div class=\"wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained\">\n\n\n<h2 class=\"wp-block-heading\">Product Details</h2>\n\n\n\n<p>Pure hand-picked threads. ISO 3632 Category I. Ideal for personal use and gifting.</p>\n\n\n\n<hr class=\"wp-block-separator has-alpha-channel-opacity\"/>\n\n\n\n<h3 class=\"wp-block-heading\">Why Choose Our Saffron?</h3>\n\n\n\n<ul class=\"wp-block-list\">\n<li>100% pure Moroccan saffron from Taliouine</li>\n<li>ISO 3632 Category I certified</li>\n<li>Hand-harvested by women of the Bakhchane Cooperative</li>\n<li>Lab-tested for color strength, aroma, and flavor</li>\n<li>No additives, no artificial coloring</li>\n</ul>\n\n\n\n<hr class=\"wp-block-separator has-alpha-channel-opacity\"/>\n\n\n\n<p class=\"has-large-font-size\"><strong>Price: from $22 (2g)</strong></p>\n\n\n</div>\n",
    "protected": false
   },
   "excerpt": {
@@ -281,8 +281,8 @@
    13
   ],
   "meta": {
-   "price": "$12.99",
-   "weight": "1g"
+   "price": "$22.00",
+   "weight": "2g"
   }
  }
 ]

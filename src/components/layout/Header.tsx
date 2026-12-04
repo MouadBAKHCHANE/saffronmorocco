@@ -87,7 +87,7 @@ export default function Header() {
           : 'bg-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 lg:h-20 max-w-wide items-center justify-between px-gutter">
+      <div className="relative mx-auto flex h-16 lg:h-20 max-w-wide items-center justify-between px-gutter">
         <Link href={withLocale("/", locale)} className="relative z-[60] flex-shrink-0">
           <Image
             src={chromeDark ? IMAGE_URLS.logoWhite : IMAGE_URLS.logoBranding}
@@ -101,7 +101,8 @@ export default function Header() {
 
         {/* Right – nav + icons */}
         <div className="hidden items-center gap-12 lg:flex">
-          <nav className="flex items-center gap-10">
+          {/* Arabic: nav centred in the bar, logo and actions at either end */}
+          <nav className="flex items-center gap-10 rtl:absolute rtl:left-1/2 rtl:-translate-x-1/2 rtl:gap-8 xl:rtl:gap-10">
             {NAV_LINKS.filter((link) => link.href !== '/contact').map((link) => {
               const isActive = pathname === link.href;
               const hasChildren = !!link.children?.length;

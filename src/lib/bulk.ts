@@ -1,5 +1,5 @@
 /**
- * Bulk pouch sizes and prices (USD). Shared by the /bulk page and the
+ * Bulk pouch sizes and prices (USD). Shared by the /business page and the
  * "Saffron Threads Business" card in the product grid, so the "From $…"
  * on the card always matches the cheapest size on the page.
  */

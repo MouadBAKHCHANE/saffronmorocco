@@ -6,7 +6,7 @@ import Link from "next/link";
 import type { WPProduct, WPProductCategory } from "@/lib/types";
 import ProductCard from "./ProductCard";
 import { getProductImageForWeight } from "@/lib/product-images";
-import { BULK_FROM_PRICE } from "@/lib/bulk";
+import { BULK_FROM_PRICE, usd } from "@/lib/pricing";
 import FadeUp from "@/components/animations/FadeUp";
 import { useT, useLocale } from "@/i18n/LocaleProvider";
 import { withLocale } from '@/i18n/routing';
@@ -137,7 +137,7 @@ export default function ProductGrid({
           })}
           {showWholesale && (
             <FadeUp delay={filtered.length * 0.05}>
-              <Link href={withLocale("/bulk", locale)} className="group block">
+              <Link href={withLocale("/business", locale)} className="group block">
                 <div className="relative aspect-[4/5] overflow-hidden bg-surface-container-low rounded-sm mb-6 shadow-xl">
                   <Image
                     src="/images/bulk-selection.png"
@@ -161,7 +161,7 @@ export default function ProductGrid({
                   </p>
                   <div className="flex items-center justify-between pt-4 border-t border-outline-variant/10">
                     <span className="font-headline text-primary text-lg">
-                      {t("bulk.from")} <span dir="ltr">${BULK_FROM_PRICE}</span>
+                      {t("bulk.from")} <span dir="ltr">{usd(BULK_FROM_PRICE)}</span>
                     </span>
                     <span className="text-primary text-[10px] font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-500">
                       {t("cta.discover")} <span className="inline-block rtl:-scale-x-100">→</span>

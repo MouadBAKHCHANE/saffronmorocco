@@ -46,9 +46,14 @@ export const SEO: Record<Locale, Record<LocalizedRoute, Meta>> = {
         "Curated gift sets of AOP-certified Moroccan saffron from the Bakhchane Cooperative in Taliouine.",
     },
     "/bulk": {
-      title: `Wholesale Moroccan Saffron | Bulk 50g-500g | ${BRAND}`,
+      title: `Wholesale Moroccan Saffron | 1 kg and Up | ${BRAND}`,
       description:
-        "Wholesale Moroccan saffron from 50g to 500g for chefs, brands and distributors. Direct from the cooperative, ISO 3632 Category I.",
+        "Wholesale Moroccan saffron from 1 kg, quoted per order, for importers, brands and distributors. Direct from the cooperative, ISO 3632 Category I.",
+    },
+    "/business": {
+      title: `Saffron Threads Business | 50g to 500g | ${BRAND}`,
+      description:
+        "Moroccan saffron threads in 50g, 100g, 250g and 500g pouches for restaurants and retailers. AOP Taliouine, ISO 3632 Category I, from $400 ($8/g).",
     },
     "/contact": {
       title: `Contact | Wholesale Moroccan Saffron Inquiries | ${BRAND}`,
@@ -92,9 +97,14 @@ export const SEO: Record<Locale, Record<LocalizedRoute, Meta>> = {
         "Coffrets cadeaux de safran marocain AOP, composés par la coopérative Bakhchane à Taliouine.",
     },
     "/bulk": {
-      title: `Safran marocain en gros | 50 g à 500 g | ${BRAND}`,
+      title: `Safran marocain en gros | 1 kg et plus | ${BRAND}`,
       description:
-        "Safran marocain en gros de 50 g à 500 g pour chefs, marques et distributeurs. Direct coopérative, ISO 3632 catégorie I.",
+        "Safran marocain en gros à partir de 1 kg, sur devis, pour importateurs, marques et distributeurs. Direct coopérative, ISO 3632 catégorie I.",
+    },
+    "/business": {
+      title: `Saffron Threads Business | 50 g à 500 g | ${BRAND}`,
+      description:
+        "Filaments de safran marocain en sachets de 50 g, 100 g, 250 g et 500 g pour restaurants et épiceries fines. AOP Taliouine, à partir de 400 $ (8 $ le gramme).",
     },
     "/contact": {
       title: `Contact | Demandes de safran en gros | ${BRAND}`,
@@ -138,9 +148,14 @@ export const SEO: Record<Locale, Record<LocalizedRoute, Meta>> = {
         "Estuches de regalo de azafrán marroquí DOP, compuestos por la cooperativa Bakhchane en Taliouine.",
     },
     "/bulk": {
-      title: `Azafrán marroquí al por mayor | 50 g a 500 g | ${BRAND}`,
+      title: `Azafrán marroquí al por mayor | Desde 1 kg | ${BRAND}`,
       description:
-        "Azafrán marroquí al por mayor de 50 g a 500 g para chefs, marcas y distribuidores. Directo de la cooperativa.",
+        "Azafrán marroquí al por mayor desde 1 kg, bajo presupuesto, para importadores, marcas y distribuidores. Directo de la cooperativa.",
+    },
+    "/business": {
+      title: `Saffron Threads Business | 50 g a 500 g | ${BRAND}`,
+      description:
+        "Hebras de azafrán marroquí en bolsas de 50 g, 100 g, 250 g y 500 g para restaurantes y tiendas gourmet. DOP Taliouine, desde 400 $ (8 $ por gramo).",
     },
     "/contact": {
       title: `Contacto | Consultas de azafrán al por mayor | ${BRAND}`,
@@ -183,9 +198,14 @@ export const SEO: Record<Locale, Record<LocalizedRoute, Meta>> = {
         "مجموعات هدايا من الزعفران المغربي ذي المنشأ المحمي، تُعدّها تعاونية بخشان في تالوين.",
     },
     "/bulk": {
-      title: `زعفران مغربي بالجملة | من 50 غ إلى 500 غ | ${BRAND}`,
+      title: `زعفران مغربي بالجملة | من 1 كغ فما فوق | ${BRAND}`,
       description:
-        "زعفران مغربي بالجملة من 50 غ إلى 500 غ للطهاة والعلامات التجارية والموزعين. مباشرة من التعاونية، الفئة الأولى ISO 3632.",
+        "زعفران مغربي بالجملة ابتداءً من 1 كغ، بعرض سعر حسب الطلب، للمستوردين والعلامات التجارية والموزعين. مباشرة من التعاونية، الفئة الأولى ISO 3632.",
+    },
+    "/business": {
+      title: `Saffron Threads Business | من 50 غ إلى 500 غ | ${BRAND}`,
+      description:
+        "خيوط زعفران مغربي في أكياس 50 غ و100 غ و250 غ و500 غ للمطاعم ومتاجر الأغذية الفاخرة. زعفران تالوين، ابتداءً من 400 دولار (8 دولارات للغرام).",
     },
     "/contact": {
       title: `اتصل بنا | طلبات الزعفران بالجملة | ${BRAND}`,

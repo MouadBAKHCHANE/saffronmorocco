@@ -110,6 +110,7 @@ type Dictionary = {
     netWeight: string;
     certification: string;
     inclTax: string;
+    perGram: string;
     youMayAlsoLike: string;
     moreFromCollection: string;
     fromOurBlog: string;
@@ -237,6 +238,9 @@ type Dictionary = {
     cardTitle: string;
     cardExcerpt: string;
     from: string;
+    minOrder: string;
+    priceOnRequest: string;
+    orderCta: string;
     selectQuantity: string;
     save: string;
     requestQuote: string;
@@ -578,6 +582,7 @@ const en: Dictionary = {
     netWeight: "Net Weight",
     certification: "Certification",
     inclTax: "Incl. Tax",
+    perGram: "per gram",
     youMayAlsoLike: "You May Also Like",
     moreFromCollection: "More From The Collection",
     fromOurBlog: "From Our Blog",
@@ -713,6 +718,9 @@ const en: Dictionary = {
     cardTitle: "Saffron Threads Business",
     cardExcerpt: "Hand-picked threads in 50g, 100g, 250g and 500g pouches. For restaurants, retailers and distributors.",
     from: "From",
+    minOrder: "1 kg and up",
+    priceOnRequest: "Price quoted per order, based on volume and destination.",
+    orderCta: "Order This Size",
     selectQuantity: "Select Quantity",
     save: "Save",
     requestQuote: "Request Wholesale Quote",
@@ -1036,6 +1044,7 @@ const fr: Dictionary = {
     netWeight: "Poids net",
     certification: "Certification",
     inclTax: "TTC",
+    perGram: "le gramme",
     youMayAlsoLike: "Vous aimerez aussi",
     moreFromCollection: "Plus de la collection",
     fromOurBlog: "Sur le journal",
@@ -1173,6 +1182,9 @@ const fr: Dictionary = {
     cardTitle: "Saffron Threads Business",
     cardExcerpt: "Filaments cueillis à la main en sachets de 50 g, 100 g, 250 g et 500 g. Pour restaurants, épiceries fines et distributeurs.",
     from: "À partir de",
+    minOrder: "1 kg et plus",
+    priceOnRequest: "Prix sur devis, selon le volume et la destination.",
+    orderCta: "Commander ce format",
     selectQuantity: "Choisir la quantité",
     save: "Économisez",
     requestQuote: "Demander un devis grossiste",
@@ -1496,6 +1508,7 @@ const es: Dictionary = {
     netWeight: "Peso neto",
     certification: "Certificación",
     inclTax: "IVA incl.",
+    perGram: "por gramo",
     youMayAlsoLike: "También te puede gustar",
     moreFromCollection: "Más de la colección",
     fromOurBlog: "Del blog",
@@ -1633,6 +1646,9 @@ const es: Dictionary = {
     cardTitle: "Saffron Threads Business",
     cardExcerpt: "Hebras recolectadas a mano en bolsas de 50 g, 100 g, 250 g y 500 g. Para restaurantes, tiendas gourmet y distribuidores.",
     from: "Desde",
+    minOrder: "Desde 1 kg",
+    priceOnRequest: "Precio bajo presupuesto, según volumen y destino.",
+    orderCta: "Pedir este formato",
     selectQuantity: "Seleccionar cantidad",
     save: "Ahorra",
     requestQuote: "Solicitar cotización mayorista",

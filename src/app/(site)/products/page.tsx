@@ -214,7 +214,7 @@ export default async function ProductsPage({
                 Need Larger Quantities?
               </h3>
               <p className="text-stone-500 text-sm font-light max-w-lg">
-                From 50g to 500g, explore our bulk selection for restaurants, retailers, and distributors.
+                From 1 kg, quoted per order, for importers, brands, and distributors.
               </p>
             </div>
             <span aria-hidden="true" className="material-icons-outlined text-primary text-2xl group-hover:translate-x-2 rtl:group-hover:-translate-x-2 transition-transform hidden md:block rtl:-scale-x-100">

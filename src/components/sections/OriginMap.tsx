@@ -10,17 +10,22 @@ import { useT } from '@/i18n/LocaleProvider';
 export default function OriginMap() {
   const t = useT();
   return (
-    <section className="bg-[#030501] min-h-[90vh] flex items-center py-20 md:py-24 overflow-hidden">
+    <section className="relative bg-[#2B2927] min-h-[90vh] flex items-center py-20 md:py-24 overflow-hidden">
+      {/* No z-index here: a stacking context would stop the map's
+          mix-blend-lighten from reaching the gray behind */}
+      <div className="relative w-full">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.25fr] gap-12 lg:gap-16 items-center">
           {/* Map Left */}
           <FadeIn className="relative aspect-square lg:aspect-auto lg:h-[70vh]">
+            {/* Dark halo so the lightened map reads solid against the flowers */}
+            <div aria-hidden="true" className="absolute -inset-[10%] bg-[radial-gradient(closest-side,rgba(3,5,1,0.9),rgba(3,5,1,0.6)_60%,transparent)]" />
             <Image
               src={IMAGE_URLS.moroccoPremium}
               alt="Premium 3D Map of Morocco highlighting Taliouine"
               fill
               priority
-              className="object-contain transform scale-110 transition-transform duration-1000 hover:scale-115"
+              className="object-contain transform scale-110 transition-transform duration-1000 hover:scale-115 mix-blend-lighten"
             />
             {/* Legend/Location Label */}
             <div className="absolute bottom-10 right-10 text-end border-e border-primary/40 pe-4 py-2">
@@ -78,7 +83,7 @@ export default function OriginMap() {
             {/* Terroir Feature Card */}
             <FadeUp delay={0.4}>
               <div className="relative group overflow-hidden bg-white/5 backdrop-blur-md border border-white/10 p-5 rounded-sm">
-                <div className="absolute top-0 right-0 w-48 h-48 bg-primary/5 rounded-full blur-3xl -me-24 -mt-24 transition-all duration-1000 group-hover:bg-primary/10 group-hover:scale-125" />
+                <div className="absolute top-0 end-0 w-48 h-48 bg-primary/5 rounded-full blur-3xl -me-24 -mt-24 transition-all duration-1000 group-hover:bg-primary/10 group-hover:scale-125" />
 
                 <div className="relative z-10 flex items-start gap-4">
                   <div className="w-px h-12 bg-gradient-to-b from-primary to-transparent shrink-0 mt-1" />
@@ -94,6 +99,7 @@ export default function OriginMap() {
           </div>
         </div>
       </Container>
+      </div>
     </section>
   );
 }

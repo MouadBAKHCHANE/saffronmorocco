@@ -5,6 +5,7 @@ import Link from "next/link";
 import ProductGallery from "./ProductGallery";
 import { VIAL_IMAGES, GALLERY_LIFESTYLE } from "@/lib/product-images";
 import { useT } from "@/i18n/LocaleProvider";
+import { VIAL_SIZES, usd } from "@/lib/pricing";
 
 interface ProductDetailClientProps {
   title: string;
@@ -16,14 +17,8 @@ interface ProductDetailClientProps {
   initialGallery: string[];
 }
 
-const VIAL_KEYS = Object.keys(VIAL_IMAGES) as (keyof typeof VIAL_IMAGES)[];
-
-const VIAL_PRICES: Record<string, number> = {
-  "1g": 15,
-  "2g": 28,
-  "5g": 65,
-  "10g": 120,
-};
+type VialKey = keyof typeof VIAL_IMAGES;
+const VIAL_KEYS = VIAL_SIZES.map((s) => s.id) as VialKey[];
 
 function stripWeight(html: string): string {
   return html.replace(/\s*[\u2014\u2013–—-]\s*\d+\s*g\b/gi, "").trim();
@@ -38,21 +33,22 @@ export default function ProductDetailClient({
   isVial,
   initialGallery,
 }: ProductDetailClientProps) {
-  const defaultVariant = (weight?.toLowerCase().replace(/\s+/g, "") || "1g") as keyof typeof VIAL_IMAGES;
-  const [selectedVariant, setSelectedVariant] = useState<keyof typeof VIAL_IMAGES>(
-    VIAL_KEYS.includes(defaultVariant) ? defaultVariant : "1g"
+  const defaultVariant = (weight?.toLowerCase().replace(/\s+/g, "") || VIAL_KEYS[0]) as VialKey;
+  const [selectedVariant, setSelectedVariant] = useState<VialKey>(
+    VIAL_KEYS.includes(defaultVariant) ? defaultVariant : VIAL_KEYS[0]
   );
   const [qty, setQty] = useState(1);
   const t = useT();
 
+  const vialSize = VIAL_SIZES.find((s) => s.id === selectedVariant) ?? VIAL_SIZES[0];
   const basePrice = isVial
-    ? VIAL_PRICES[selectedVariant] ?? 15
+    ? vialSize.price
     : parseFloat(price?.replace(/[^0-9.]/g, "") || "0");
   const totalPrice = basePrice * qty;
 
   const gallery = useMemo(() => {
     if (!isVial) return initialGallery;
-    const main = VIAL_IMAGES[selectedVariant] || VIAL_IMAGES["1g"];
+    const main = VIAL_IMAGES[selectedVariant] || VIAL_IMAGES[VIAL_KEYS[0]];
     return [main, "/images/pdt1.webp", ...GALLERY_LIFESTYLE.slice(0, 2)];
   }, [isVial, selectedVariant, initialGallery]);
 
@@ -74,13 +70,18 @@ export default function ProductDetailClient({
             dangerouslySetInnerHTML={{ __html: stripWeight(titleHtml) }}
           />
 
-          <div className="flex items-baseline gap-3 mt-3">
-            <span className="font-headline text-2xl md:text-3xl text-primary font-bold">
-              ${totalPrice.toFixed(2)}
+          <div className="flex items-baseline flex-wrap gap-3 mt-3">
+            <span dir="ltr" className="font-headline text-2xl md:text-3xl text-primary font-bold">
+              {usd(totalPrice)}
             </span>
             {qty > 1 && (
+              <span dir="ltr" className="text-xs text-stone-500 font-light">
+                ({usd(basePrice)} × {qty})
+              </span>
+            )}
+            {isVial && (
               <span className="text-xs text-stone-500 font-light">
-                (${basePrice.toFixed(2)} × {qty})
+                <span dir="ltr">{usd(vialSize.perGram)}</span> {t("product.perGram")}
               </span>
             )}
             <span className="text-[10px] uppercase tracking-widest text-on-surface-variant font-medium">
