@@ -22,9 +22,9 @@ export default function HeroBanner({
   align = 'center',
 }: HeroBannerProps) {
   const alignmentClasses = {
-    left: 'text-left items-start mr-auto',
+    left: 'text-start items-start me-auto',
     center: 'text-center items-center mx-auto',
-    right: 'text-right items-end ml-auto pr-0',
+    right: 'text-end items-end ms-auto pe-0',
   };
 
   return (
@@ -69,7 +69,7 @@ export default function HeroBanner({
                 ))}
               </h1>
               {subtitle && (
-                <div className="text-body-lg md:text-xl leading-relaxed text-stone-300 font-light opacity-90 text-right max-w-lg">
+                <div className="text-body-lg md:text-xl leading-relaxed text-stone-300 font-light opacity-90 text-end max-w-lg">
                   {subtitle}
                 </div>
               )}

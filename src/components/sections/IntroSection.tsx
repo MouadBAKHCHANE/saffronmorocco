@@ -40,14 +40,14 @@ export default function IntroSection() {
                   className="group flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-primary hover:text-on-surface transition-colors"
                 >
                   {t('homeIntro.ctaHeritage')}
-                  <span aria-hidden="true" className="material-icons-outlined text-sm group-hover:translate-x-1 transition-transform">east</span>
+                  <span aria-hidden="true" className="material-icons-outlined text-sm group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform rtl:-scale-x-100">east</span>
                 </Link>
                 <Link
                   href={withLocale("/products", locale)}
                   className="group flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant hover:text-primary transition-colors"
                 >
                   {t('homeIntro.ctaProducts')}
-                  <span aria-hidden="true" className="material-icons-outlined text-sm group-hover:translate-x-1 transition-transform">east</span>
+                  <span aria-hidden="true" className="material-icons-outlined text-sm group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform rtl:-scale-x-100">east</span>
                 </Link>
               </div>
             </FadeUp>

@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import {
   DICTIONARIES,
   LOCALES,
+  dirFor,
   lookup,
   type Locale,
 } from "./dictionaries";
@@ -29,6 +30,7 @@ function detectInitialLocale(): Locale {
   const browser = (navigator.language || "en").slice(0, 2).toLowerCase();
   if (browser === "fr") return "fr";
   if (browser === "es") return "es";
+  if (browser === "ar") return "ar";
   return "en";
 }
 
@@ -51,6 +53,7 @@ export default function LocaleProvider({
     const initial = routeLocale ?? detectInitialLocale();
     setLocaleState(initial);
     document.documentElement.lang = initial;
+    document.documentElement.dir = dirFor(initial);
   }, [routeLocale]);
 
   const setLocale = useCallback((next: Locale) => {
@@ -61,6 +64,7 @@ export default function LocaleProvider({
       /* ignore */
     }
     document.documentElement.lang = next;
+    document.documentElement.dir = dirFor(next);
   }, []);
 
   const t = useCallback(

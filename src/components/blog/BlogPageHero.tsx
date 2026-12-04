@@ -12,7 +12,7 @@ export default function BlogPageHero() {
       </span>
       <h1 className="font-headline text-6xl sm:text-8xl text-on-surface mb-12 leading-[1.1]">
         {t("blogPage.titleLine1")}{" "}
-        <span className="italic text-primary ml-4 md:ml-8">{t("blogPage.titleAccent")}</span>
+        <span className="italic text-primary ms-4 md:ms-8">{t("blogPage.titleAccent")}</span>
       </h1>
     </FadeUp>
   );

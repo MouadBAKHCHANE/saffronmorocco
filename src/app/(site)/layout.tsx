@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { arabicFontVars } from "@/lib/fonts-arabic";
 import "../globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -86,7 +87,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${cormorant.variable} ${dmSans.variable} antialiased`}
+      className={`dark ${cormorant.variable} ${dmSans.variable} ${arabicFontVars} antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-surface text-on-surface font-body">
         <LocaleProvider>

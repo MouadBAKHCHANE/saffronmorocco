@@ -150,7 +150,7 @@ export default function BulkProductPage() {
               </div>
 
               {/* Description */}
-              <p className="text-on-surface-variant text-sm md:text-base leading-relaxed font-light border-l-2 border-primary/20 pl-4 md:pl-6">
+              <p className="text-on-surface-variant text-sm md:text-base leading-relaxed font-light border-s-2 border-primary/20 ps-4 md:ps-6">
                 {t("bulk.description")}
               </p>
 

@@ -74,7 +74,7 @@ export default function SustainabilityCards() {
                 whileInView="whileInView"
                 viewport={{ once: true, margin: "-100px" }}
                 whileHover="hover"
-                className={`group relative flex flex-col items-start rounded-sm p-10 text-left transition-all duration-300 ${
+                className={`group relative flex flex-col items-start rounded-sm p-10 text-start transition-all duration-300 ${
                   card.bg
                 } ${index === 1 ? 'md:-translate-y-2' : ''}`}
               >

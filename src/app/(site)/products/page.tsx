@@ -142,7 +142,7 @@ export default async function ProductsPage({
                   <span className="italic font-light text-primary">Infusions</span>
                 </h3>
 
-                <p className="text-on-surface-variant text-sm md:text-base font-light leading-relaxed max-w-md italic border-l-2 border-primary/20 pl-4">
+                <p className="text-on-surface-variant text-sm md:text-base font-light leading-relaxed max-w-md italic border-s-2 border-primary/20 ps-4">
                   &ldquo;A symphony of world-class tea leaves and the legendary saffron of Taliouine.&rdquo;
                 </p>
               </div>
@@ -171,11 +171,11 @@ export default async function ProductsPage({
                   <span className="font-headline text-lg text-primary font-bold">$35</span>
                   <span className="text-stone-500 text-xs">|</span>
                   <span className="font-headline text-lg text-primary font-bold">$38</span>
-                  <span className="text-[9px] uppercase tracking-widest text-on-surface-variant ml-1">/ tin</span>
+                  <span className="text-[9px] uppercase tracking-widest text-on-surface-variant ms-1">/ tin</span>
                 </div>
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-primary group-hover:gap-4 transition-all">
                   Discover the series
-                  <span aria-hidden="true" className="material-icons-outlined text-base group-hover:translate-x-1 transition-transform">east</span>
+                  <span aria-hidden="true" className="material-icons-outlined text-base group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform rtl:-scale-x-100">east</span>
                 </span>
               </div>
 
@@ -206,7 +206,7 @@ export default async function ProductsPage({
                 className="object-cover"
               />
             </div>
-            <div className="text-center md:text-left flex-1 space-y-2">
+            <div className="text-center md:text-start flex-1 space-y-2">
               <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary">
                 Wholesale
               </p>
@@ -217,7 +217,7 @@ export default async function ProductsPage({
                 From 50g to 500g, explore our bulk selection for restaurants, retailers, and distributors.
               </p>
             </div>
-            <span aria-hidden="true" className="material-icons-outlined text-primary text-2xl group-hover:translate-x-2 transition-transform hidden md:block">
+            <span aria-hidden="true" className="material-icons-outlined text-primary text-2xl group-hover:translate-x-2 rtl:group-hover:-translate-x-2 transition-transform hidden md:block rtl:-scale-x-100">
               east
             </span>
           </Link>

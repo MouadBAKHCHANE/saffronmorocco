@@ -6,7 +6,7 @@ import type { LocalizedRoute } from "./routing";
  *
  * These are written for each market's search terms, not translated from the
  * English. French buyers search "safran maroc" and "safran taliouine";
- * Spanish buyers search "azafrán marroquí". Translating the English titles
+ * Spanish buyers search "azafrán marroquí"; Arabic buyers "زعفران مغربي". Translating the English titles
  * literally would target terms nobody types.
  */
 type Meta = { title: string; description: string };
@@ -151,6 +151,51 @@ export const SEO: Record<Locale, Record<LocalizedRoute, Meta>> = {
     "/terms": { title: `Términos del servicio | ${BRAND}`, description: "Los términos que rigen las compras y el uso de saffronmorocco.com." },
     "/shipping": { title: `Envíos | ${BRAND}`, description: "Envío mundial, plazos de entrega e información aduanera para pedidos de azafrán." },
   },
+  ar: {
+    "": {
+      title: `زعفران مغربي أصلي من تالوين | شراء مباشر من التعاونية | ${BRAND}`,
+      description:
+        "زعفران مغربي فاخر من تالوين بتسمية منشأ محمية، الفئة الأولى ISO 3632، مقطوف يدويًا ومحلَّل في المختبر. شراء مباشر من التعاونية وشحن إلى جميع أنحاء العالم.",
+    },
+    "/about": {
+      title: `التعاونية | نساء يزرعن الزعفران في تالوين | ${BRAND}`,
+      description:
+        "قصة تعاونية بخشان: نساء يقطفن يدويًا زعفران تالوين ذا المنشأ المحمي في المغرب.",
+    },
+    "/heritage": {
+      title: `كيف يُنتَج الزعفران المغربي | من الزهرة إلى الخيط | ${BRAND}`,
+      description:
+        "من زهرة الزعفران إلى الخيط الأحمر: قطاف الفجر، فصل المياسم، التجفيف وشهادة المنشأ المحمي في تالوين.",
+    },
+    "/products": {
+      title: `شراء الزعفران المغربي أونلاين | زعفران تالوين | ${BRAND}`,
+      description:
+        "زعفران تالوين خيوطًا ومنقوعات ومجموعات هدايا. منشأ محمي، الفئة الأولى ISO 3632، مباشرة من التعاونية.",
+    },
+    "/tea": {
+      title: `شاي بالزعفران | سنشا ورويبوس وتشاي | ${BRAND}`,
+      description:
+        "منقوعات بالزعفران: سنشا أخضر، رويبوس خالٍ من الكافيين وتشاي بالتوابل، ممزوجة بخيوط زعفران تالوين.",
+    },
+    "/bundles": {
+      title: `مجموعات هدايا الزعفران المغربي | ${BRAND}`,
+      description:
+        "مجموعات هدايا من الزعفران المغربي ذي المنشأ المحمي، تُعدّها تعاونية بخشان في تالوين.",
+    },
+    "/bulk": {
+      title: `زعفران مغربي بالجملة | من 50 غ إلى 500 غ | ${BRAND}`,
+      description:
+        "زعفران مغربي بالجملة من 50 غ إلى 500 غ للطهاة والعلامات التجارية والموزعين. مباشرة من التعاونية، الفئة الأولى ISO 3632.",
+    },
+    "/contact": {
+      title: `اتصل بنا | طلبات الزعفران بالجملة | ${BRAND}`,
+      description:
+        "تواصل مع تعاونية بخشان في تالوين لطلبات الجملة والشراكات والاستفسارات.",
+    },
+    "/privacy": { title: `سياسة الخصوصية | ${BRAND}`, description: "كيف تجمع iD BAKHCHANE بياناتك الشخصية وتستخدمها وتحميها." },
+    "/terms": { title: `شروط الخدمة | ${BRAND}`, description: "الشروط التي تنظّم الشراء واستخدام موقع saffronmorocco.com." },
+    "/shipping": { title: `سياسة الشحن | ${BRAND}`, description: "الشحن الدولي ومدد التوصيل ومعلومات الجمارك لطلبات الزعفران." },
+  },
 };
 
 export function seoFor(route: LocalizedRoute, locale: Locale): Meta {
@@ -161,4 +206,5 @@ export const OG_LOCALE: Record<Locale, string> = {
   en: "en_US",
   fr: "fr_FR",
   es: "es_ES",
+  ar: "ar_AR",
 };

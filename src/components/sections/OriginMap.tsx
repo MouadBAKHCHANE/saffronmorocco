@@ -23,7 +23,7 @@ export default function OriginMap() {
               className="object-contain transform scale-110 transition-transform duration-1000 hover:scale-115"
             />
             {/* Legend/Location Label */}
-            <div className="absolute bottom-10 right-10 text-right border-r border-primary/40 pr-4 py-2">
+            <div className="absolute bottom-10 right-10 text-end border-e border-primary/40 pe-4 py-2">
               <p className="text-[10px] uppercase tracking-[0.4em] text-primary font-bold">{t('origin.originPoint')}</p>
               <h4 className="font-headline text-xl text-white italic">Taliouine</h4>
               <p className="text-[10px] text-stone-300 mt-1 opacity-60">30.5284° N, 7.8920° W</p>
@@ -49,7 +49,7 @@ export default function OriginMap() {
               </FadeUp>
 
               <FadeUp delay={0.2}>
-                <p className="font-light leading-relaxed text-stone-300 text-sm md:text-base border-l border-primary/30 pl-6">
+                <p className="font-light leading-relaxed text-stone-300 text-sm md:text-base border-s border-primary/30 ps-6">
                   {t('origin.description')}
                 </p>
               </FadeUp>
@@ -78,7 +78,7 @@ export default function OriginMap() {
             {/* Terroir Feature Card */}
             <FadeUp delay={0.4}>
               <div className="relative group overflow-hidden bg-white/5 backdrop-blur-md border border-white/10 p-5 rounded-sm">
-                <div className="absolute top-0 right-0 w-48 h-48 bg-primary/5 rounded-full blur-3xl -mr-24 -mt-24 transition-all duration-1000 group-hover:bg-primary/10 group-hover:scale-125" />
+                <div className="absolute top-0 right-0 w-48 h-48 bg-primary/5 rounded-full blur-3xl -me-24 -mt-24 transition-all duration-1000 group-hover:bg-primary/10 group-hover:scale-125" />
 
                 <div className="relative z-10 flex items-start gap-4">
                   <div className="w-px h-12 bg-gradient-to-b from-primary to-transparent shrink-0 mt-1" />

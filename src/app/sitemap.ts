@@ -116,7 +116,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
    * accepts either, and agreeing in both places avoids conflicting signals.
    */
   const localizedPages: MetadataRoute.Sitemap = LOCALIZED_ROUTES.flatMap((route) =>
-    (["fr", "es"] as const).map((locale) => ({
+    (["fr", "es", "ar"] as const).map((locale) => ({
       url: `${BASE_URL}${localePath(route, locale)}`,
       lastModified: route === "" || route === "/products" ? newestContent : STATIC_LASTMOD,
       changeFrequency: "monthly" as const,
@@ -126,6 +126,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           en: `${BASE_URL}${localePath(route, "en")}`,
           fr: `${BASE_URL}${localePath(route, "fr")}`,
           es: `${BASE_URL}${localePath(route, "es")}`,
+          ar: `${BASE_URL}${localePath(route, "ar")}`,
         },
       },
     }))

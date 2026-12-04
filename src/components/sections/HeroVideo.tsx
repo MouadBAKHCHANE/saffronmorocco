@@ -127,7 +127,7 @@ export default function HeroVideo() {
                 aria-label="Previous slide"
                 className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 text-white/80 transition-colors hover:border-primary hover:text-primary"
               >
-                <span aria-hidden="true" className="material-icons-outlined text-xl font-light scale-[0.85]">
+                <span aria-hidden="true" className="material-icons-outlined text-xl font-light scale-[0.85] rtl:-scale-x-[0.85]">
                   chevron_left
                 </span>
               </button>
@@ -137,7 +137,7 @@ export default function HeroVideo() {
                 aria-label="Next slide"
                 className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 text-white/80 transition-colors hover:border-primary hover:text-primary"
               >
-                <span aria-hidden="true" className="material-icons-outlined text-xl font-light scale-[0.85]">
+                <span aria-hidden="true" className="material-icons-outlined text-xl font-light scale-[0.85] rtl:-scale-x-[0.85]">
                   chevron_right
                 </span>
               </button>

@@ -130,7 +130,7 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                           key={r.href}
                           type="button"
                           onClick={() => handleNavigate(r.href)}
-                          className="w-full flex items-center justify-between px-6 py-3.5 hover:bg-white/5 transition-colors text-left group"
+                          className="w-full flex items-center justify-between px-6 py-3.5 hover:bg-white/5 transition-colors text-start group"
                         >
                           <div className="flex items-center gap-3">
                             <span aria-hidden="true" className="material-icons-outlined text-base text-stone-600 group-hover:text-primary transition-colors">

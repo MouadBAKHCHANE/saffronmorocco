@@ -91,7 +91,7 @@ export default function ProductDetailClient({
 
         {excerptHtml && (
           <div
-            className="text-on-surface-variant text-xs md:text-sm leading-relaxed font-light border-l-2 border-primary/20 pl-4 md:pl-6 italic"
+            className="text-on-surface-variant text-xs md:text-sm leading-relaxed font-light border-s-2 border-primary/20 ps-4 md:ps-6 italic"
             dangerouslySetInnerHTML={{ __html: excerptHtml }}
           />
         )}

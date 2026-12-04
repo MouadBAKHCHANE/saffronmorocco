@@ -35,7 +35,7 @@ export default function Footer() {
       <div className="mx-auto max-w-content px-gutter py-20">
         <div className="grid grid-cols-1 gap-16 md:grid-cols-2 lg:grid-cols-4">
           {/* Logo + description + Socials */}
-          <div className="flex flex-col items-center text-center md:items-start md:text-left space-y-8">
+          <div className="flex flex-col items-center text-center md:items-start md:text-start space-y-8">
             <Image
               src={IMAGE_URLS.logoWhite}
               alt={SITE_NAME}
@@ -70,7 +70,7 @@ export default function Footer() {
           </div>
 
           {/* Menu - CENTERED ON MOBILE */}
-          <div className="flex flex-col items-center text-center md:items-start md:text-left md:pl-8 lg:pl-16 gap-4">
+          <div className="flex flex-col items-center text-center md:items-start md:text-start md:ps-8 lg:ps-16 gap-4">
             <p className="text-sm font-semibold tracking-[0.3em] text-stone-200 mb-2">
               {t('footer.quickLinks')}
             </p>
@@ -83,7 +83,7 @@ export default function Footer() {
                   {navLabel(link)}
                 </Link>
                 {link.children && link.children.length > 0 && (
-                  <div className="flex flex-col items-center md:items-start gap-2 pl-0 md:pl-3 md:border-l md:border-outline-variant/15">
+                  <div className="flex flex-col items-center md:items-start gap-2 ps-0 md:ps-3 md:border-s md:border-outline-variant/15">
                     {link.children.map((child) => (
                       <Link
                         key={child.href}
@@ -100,7 +100,7 @@ export default function Footer() {
           </div>
 
           {/* Contact with icons - CENTERED ON MOBILE */}
-          <div className="flex flex-col items-center text-center md:items-start md:text-left gap-4">
+          <div className="flex flex-col items-center text-center md:items-start md:text-start gap-4">
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-stone-200 mb-2">
               {t('nav.contact')}
             </p>
@@ -134,7 +134,7 @@ export default function Footer() {
           </div>
 
           {/* Newsletter - CENTERED ON MOBILE */}
-          <div className="flex flex-col items-center text-center md:items-start md:text-left gap-4">
+          <div className="flex flex-col items-center text-center md:items-start md:text-start gap-4">
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-stone-200 mb-2">
               {t('footer.newsletter')}
             </p>
@@ -145,11 +145,11 @@ export default function Footer() {
               <input
                 type="email"
                 placeholder={t('footer.emailPlaceholder')}
-                className="flex-1 bg-surface-container-lowest px-4 py-3 text-sm text-on-surface placeholder:text-stone-600 outline-none border border-outline-variant/20 border-r-0 rounded-l-sm focus:border-primary transition-colors"
+                className="flex-1 min-w-0 bg-surface-container-lowest px-4 py-3 text-sm text-on-surface placeholder:text-stone-600 outline-none border border-outline-variant/20 border-e-0 rounded-s-sm focus:border-primary transition-colors"
               />
               <button
                 type="submit"
-                className="bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-[0.15em] text-white rounded-r-sm hover:opacity-90 transition-opacity whitespace-nowrap"
+                className="bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-[0.15em] text-white rounded-e-sm hover:opacity-90 transition-opacity whitespace-nowrap"
               >
                 {t('footer.subscribe')}
               </button>
@@ -160,11 +160,11 @@ export default function Footer() {
 
       {/* Bottom bar - CENTERED ON MOBILE */}
       <div className="border-t border-outline-variant/10">
-        <div className="mx-auto max-w-content px-gutter py-8 flex flex-col gap-6 text-center md:flex-row md:items-center md:justify-between md:text-left">
+        <div className="mx-auto max-w-content px-gutter py-8 flex flex-col gap-6 text-center md:flex-row md:items-center md:justify-between md:text-start">
           <p className="text-xs uppercase tracking-[0.2em] text-stone-400">
             &copy; 2026 {SITE_NAME}. {t('footer.rights')}
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 md:justify-end md:pr-20">
+          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 md:justify-end md:pe-20">
             <Link href={withLocale("/privacy", locale)} className="text-xs uppercase tracking-[0.2em] text-stone-300 transition-colors hover:text-primary">
               {t('footer.privacy')}
             </Link>

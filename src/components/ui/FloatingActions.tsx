@@ -57,7 +57,7 @@ export default function FloatingActions() {
           >
             <Link
               href={withLocale("/contact", locale)}
-              className="group flex items-center bg-primary border border-primary pr-4 pl-4 py-6 rounded-l-2xl shadow-2xl hover:bg-primary-container transition-all duration-500 group"
+              className="group flex items-center bg-primary border border-primary pe-4 ps-4 py-6 rounded-s-2xl shadow-2xl hover:bg-primary-container transition-all duration-500 group"
             >
               <div className="flex flex-col items-center gap-4">
                 <span aria-hidden="true" className="material-icons-outlined text-white">

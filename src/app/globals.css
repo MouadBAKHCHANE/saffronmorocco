@@ -559,3 +559,37 @@ html { color-scheme: light; }
     transform: translateY(10px) rotate3d(1, 1, 0, -3deg);
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Arabic (/ar, dir="rtl")                                             */
+/* ------------------------------------------------------------------ */
+/* Unlayered on purpose: it must beat Tailwind's utility layer          */
+/* (tracking-*, italic, leading-*) without !important on every rule.    */
+html[lang="ar"] {
+  /* Arabic faces first; their unicode-range covers Arabic only, so     */
+  /* Latin runs (iD BAKHCHANE, ISO 3632, prices) fall through to the    */
+  /* usual Cormorant / DM Sans.                                         */
+  --font-headline: var(--font-amiri), var(--font-cormorant), serif;
+  --font-body: var(--font-plex-arabic), var(--font-dm-sans), sans-serif;
+  --font-label: var(--font-plex-arabic), var(--font-dm-sans), sans-serif;
+}
+
+/* Letter-spacing pulls Arabic letters apart and breaks their joins. */
+html[lang="ar"] body * {
+  letter-spacing: 0 !important;
+}
+
+/* Arabic has no italic; a synthetic slant just looks broken. */
+html[lang="ar"] .italic,
+html[lang="ar"] em,
+html[lang="ar"] i {
+  font-style: normal;
+}
+
+/* Arabic glyphs are taller (dots, ascenders): tight Latin leading clips them. */
+html[lang="ar"] :is(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.4;
+}
+html[lang="ar"] body {
+  line-height: 1.9;
+}

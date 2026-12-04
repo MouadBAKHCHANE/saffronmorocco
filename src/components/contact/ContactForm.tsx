@@ -104,7 +104,7 @@ export default function ContactForm() {
               id="contact-subject"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="w-full bg-surface border-b border-outline-variant py-3 px-0 text-base text-on-surface outline-none focus:border-primary transition-colors font-headline appearance-none pr-8"
+              className="w-full bg-surface border-b border-outline-variant py-3 px-0 text-base text-on-surface outline-none focus:border-primary transition-colors font-headline appearance-none pe-8"
             >
               {SUBJECT_KEYS.map((key) => (
                 <option key={key} value={t(key)} className="bg-surface-container-low font-sans py-2">

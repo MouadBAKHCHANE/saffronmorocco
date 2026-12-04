@@ -56,9 +56,9 @@ export default function ProductGrid({
   return (
     <div>
       {/* Editorial filter bar */}
-      <div className="border-b border-outline-variant/10 pb-4 mb-10 md:mb-16 -mx-8 sm:-mx-12 lg:-mx-24 md:mx-0">
+      <div className="border-b border-outline-variant/10 pb-4 mb-10 md:mb-16 -mx-8 sm:-mx-12 md:mx-0">
         <div className="relative">
-          <div className="flex flex-nowrap md:flex-wrap gap-4 md:gap-10 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-gutter md:px-0 pr-20 md:pr-0">
+          <div className="flex flex-nowrap md:flex-wrap gap-4 md:gap-10 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-gutter md:px-0 pe-20 md:pe-0">
             <button
               type="button"
               onClick={() => setActiveFilter(null)}
@@ -98,8 +98,8 @@ export default function ProductGrid({
             </Link>
           </div>
           {/* Scroll hint — mobile only */}
-          <div className="absolute right-0 top-0 bottom-0 w-14 flex items-center justify-end bg-gradient-to-l from-surface via-surface/80 to-transparent pointer-events-none md:hidden">
-            <span aria-hidden="true" className="material-icons-outlined text-primary text-base mr-1 animate-[pulse_1.5s_ease-in-out_infinite]">
+          <div className="absolute right-0 rtl:right-auto rtl:left-0 top-0 bottom-0 w-14 flex items-center justify-end bg-gradient-to-l rtl:bg-gradient-to-r from-surface via-surface/80 to-transparent pointer-events-none md:hidden">
+            <span aria-hidden="true" className="material-icons-outlined text-primary text-base me-1 animate-[pulse_1.5s_ease-in-out_infinite] rtl:-scale-x-100">
               chevron_right
             </span>
           </div>
@@ -147,7 +147,7 @@ export default function ProductGrid({
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                  <span className="absolute top-4 left-4 glass-effect px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.3em] text-on-surface border border-white/10 rounded-sm">
+                  <span dir="ltr" className="absolute top-4 start-4 glass-effect px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.3em] text-on-surface border border-white/10 rounded-sm">
                     50–500g
                   </span>
                 </div>
@@ -161,10 +161,10 @@ export default function ProductGrid({
                   </p>
                   <div className="flex items-center justify-between pt-4 border-t border-outline-variant/10">
                     <span className="font-headline text-primary text-lg">
-                      {t("bulk.from")} ${BULK_FROM_PRICE}
+                      {t("bulk.from")} <span dir="ltr">${BULK_FROM_PRICE}</span>
                     </span>
                     <span className="text-primary text-[10px] font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-500">
-                      {t("cta.discover")} →
+                      {t("cta.discover")} <span className="inline-block rtl:-scale-x-100">→</span>
                     </span>
                   </div>
                 </div>

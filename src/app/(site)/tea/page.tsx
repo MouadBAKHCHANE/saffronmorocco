@@ -79,7 +79,7 @@ export default function TeaPage() {
                 <h1 className="font-headline text-3xl md:text-5xl text-on-surface leading-[1.1] italic">
                   {t("teaPage.titleLine1")} <span className="text-primary not-italic">{t("teaPage.titleAccent")}</span>
                 </h1>
-                <p className="text-on-surface-variant text-sm md:text-base leading-relaxed font-light border-l-2 border-primary/20 pl-4 md:pl-6 mt-4 italic">
+                <p className="text-on-surface-variant text-sm md:text-base leading-relaxed font-light border-s-2 border-primary/20 ps-4 md:ps-6 mt-4 italic">
                   {t("teaPage.quote")}
                 </p>
               </div>

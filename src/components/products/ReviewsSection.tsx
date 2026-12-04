@@ -56,7 +56,7 @@ export default function ReviewsSection() {
             Customer Reviews
           </h3>
         </div>
-        <div className="text-right hidden md:block">
+        <div className="text-end hidden md:block">
           <div className="flex items-center gap-2 justify-end">
             <Stars count={5} />
             <span className="text-sm text-on-surface font-bold">5.0</span>

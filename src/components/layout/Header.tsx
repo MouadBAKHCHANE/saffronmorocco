@@ -160,7 +160,7 @@ export default function Header() {
             <LanguageSwitcher dark={chromeDark} />
             <Link
               href={withLocale("/contact", locale)}
-              className="ml-1 inline-flex h-10 items-center rounded-md bg-primary px-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-primary-container"
+              className="ms-1 inline-flex h-10 items-center rounded-md bg-primary px-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-primary-container"
             >
               {t('nav.contact')}
             </Link>
@@ -188,7 +188,7 @@ export default function Header() {
               }`}
             />
             <span
-              className={`block h-[1.5px] w-4 ml-auto transition-all duration-300 ${
+              className={`block h-[1.5px] w-4 ms-auto transition-all duration-300 ${
                 mobileOpen ? 'opacity-0' : chromeDark ? 'bg-white' : 'bg-on-surface'
               }`}
             />
@@ -266,7 +266,7 @@ export default function Header() {
                           transition={{ duration: 0.3, ease: "easeInOut" }}
                           className="overflow-hidden"
                         >
-                          <div className="mt-4 flex flex-col gap-3 pl-4 border-l border-primary/20">
+                          <div className="mt-4 flex flex-col gap-3 ps-4 border-s border-primary/20">
                             {link.children!.map((child) => (
                               <Link
                                 key={child.href}
@@ -287,7 +287,7 @@ export default function Header() {
             </div>
 
             <div className="mt-8">
-              <p className="text-sm font-bold uppercase tracking-[0.3em] text-stone-300 mb-6 text-center sm:text-left">
+              <p className="text-sm font-bold uppercase tracking-[0.3em] text-stone-300 mb-6 text-center sm:text-start">
                 Connect With Us
               </p>
               <div className="flex justify-center sm:justify-start gap-6 sm:gap-8 md:gap-12">

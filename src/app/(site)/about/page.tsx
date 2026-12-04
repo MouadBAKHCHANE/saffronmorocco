@@ -57,7 +57,7 @@ export default function AboutSaffronPage() {
           <div className="absolute inset-x-0 bottom-0 h-[70vh] bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-none" />
         </div>
 
-        <div className="relative z-10 text-left max-w-4xl">
+        <div className="relative z-10 text-start max-w-4xl">
           <FadeUp>
             <span className="text-primary text-[10px] sm:text-xs font-bold tracking-[0.5em] uppercase mb-1 block">
               {t('about.heroOverline')}
@@ -195,7 +195,7 @@ export default function AboutSaffronPage() {
             <div className="lg:w-2/3 space-y-8">
               {benefitCards.map((item, i) => (
                 <FadeUp key={item.title} delay={i * 0.1}>
-                  <div className="benefits-card p-10 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 hover:border-primary/40 hover:bg-white/[0.08] transition-all group flex flex-col md:flex-row gap-10 items-center md:items-start text-center md:text-left">
+                  <div className="benefits-card p-10 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 hover:border-primary/40 hover:bg-white/[0.08] transition-all group flex flex-col md:flex-row gap-10 items-center md:items-start text-center md:text-start">
                     <span aria-hidden="true" className="material-icons-outlined text-primary text-5xl group-hover:scale-110 transition-transform flex-shrink-0">
                       {item.icon}
                     </span>
@@ -238,7 +238,7 @@ export default function AboutSaffronPage() {
                 className="group flex items-center gap-4 text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant hover:text-primary transition-colors"
               >
                 {t('about.ctaHeritage')}
-                <span aria-hidden="true" className="material-icons-outlined text-sm group-hover:translate-x-1 transition-transform">east</span>
+                <span aria-hidden="true" className="material-icons-outlined text-sm group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform rtl:-scale-x-100">east</span>
               </Link>
             </div>
           </FadeUp>

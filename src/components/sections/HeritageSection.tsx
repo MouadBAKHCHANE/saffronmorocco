@@ -42,7 +42,7 @@ export default function HeritageSection() {
                   {t('heritageSection.paragraph1')}
                 </p>
 
-                <div className="relative pl-8 border-l border-primary/20 py-2">
+                <div className="relative ps-8 border-s border-primary/20 py-2">
                   <p className="font-headline italic text-lg md:text-xl text-on-surface leading-snug">
                     {t('heritageSection.paragraph2')}
                   </p>
@@ -94,7 +94,7 @@ export default function HeritageSection() {
                     <div className="glass-effect p-6 md:p-8 border border-white/10">
                       <div className="relative text-center">
                         <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary mb-2">{t('heritageSection.statLabel')}</p>
-                        <p className="font-headline text-3xl md:text-5xl text-on-surface italic">1,500<span className="text-sm align-top ml-1 not-italic">m</span></p>
+                        <p className="font-headline text-3xl md:text-5xl text-on-surface italic">1,500<span className="text-sm align-top ms-1 not-italic">m</span></p>
                       </div>
                     </div>
                   </div>

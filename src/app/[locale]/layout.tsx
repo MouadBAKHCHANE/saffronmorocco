@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { arabicFontVars } from "@/lib/fonts-arabic";
 import "../globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingActions from "@/components/ui/FloatingActions";
 import LocaleProvider from "@/i18n/LocaleProvider";
+import { dirFor } from "@/i18n/dictionaries";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -25,11 +27,11 @@ import { notFound } from "next/navigation";
 import { isPrefixedLocale, alternatesForLocale } from "@/i18n/routing";
 import { seoFor, OG_LOCALE } from "@/i18n/seo";
 
-/** Only /fr and /es exist; anything else in this slot is a 404, not a locale. */
+/** Only /fr, /es and /ar exist; anything else in this slot is a 404, not a locale. */
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [{ locale: "fr" }, { locale: "es" }];
+  return [{ locale: "fr" }, { locale: "es" }, { locale: "ar" }];
 }
 
 export async function generateMetadata({
@@ -68,7 +70,8 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`dark ${cormorant.variable} ${dmSans.variable} antialiased`}
+      dir={dirFor(locale)}
+      className={`dark ${cormorant.variable} ${dmSans.variable} ${arabicFontVars} antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-surface text-on-surface font-body">
         {/* routeLocale makes the URL authoritative, so the tree is rendered in

@@ -1,5 +1,6 @@
 /**
- * Multilingual UI strings for iD BAKHCHANE — English, French, Spanish.
+ * Multilingual UI strings for iD BAKHCHANE — English, French, Spanish,
+ * Arabic (the Arabic dictionary lives in dictionaries-ar.ts).
  *
  * Use via the LocaleContext + useT() hook:
  *
@@ -10,20 +11,29 @@
  * product titles/descriptions) is translated separately at the CMS layer.
  */
 
-export type Locale = "en" | "fr" | "es";
+import { ar } from "./dictionaries-ar";
 
-export const LOCALES: Locale[] = ["en", "fr", "es"];
+export type Locale = "en" | "fr" | "es" | "ar";
+
+export const LOCALES: Locale[] = ["en", "fr", "es", "ar"];
+
+/** Writing direction per locale, for <html dir>. */
+export function dirFor(locale: Locale): "rtl" | "ltr" {
+  return locale === "ar" ? "rtl" : "ltr";
+}
 
 export const LOCALE_LABEL: Record<Locale, string> = {
   en: "English",
   fr: "Français",
   es: "Español",
+  ar: "العربية",
 };
 
 export const LOCALE_FLAG: Record<Locale, string> = {
   en: "EN",
   fr: "FR",
   es: "ES",
+  ar: "AR",
 };
 
 type Dictionary = {
@@ -1870,7 +1880,7 @@ const es: Dictionary = {
   },
 };
 
-export const DICTIONARIES: Record<Locale, Dictionary> = { en, fr, es };
+export const DICTIONARIES: Record<Locale, Dictionary> = { en, fr, es, ar };
 
 /** Look up a nested dot-path key like "footer.subscribe". */
 export function lookup(dict: Dictionary, key: string): string {

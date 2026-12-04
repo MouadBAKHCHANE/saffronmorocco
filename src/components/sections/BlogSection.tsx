@@ -39,7 +39,7 @@ export default function BlogSection({ posts }: { posts: BlogSectionPost[] }) {
               className="group flex items-center gap-4 text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant hover:text-primary transition-colors pb-2 border-b border-transparent hover:border-primary"
             >
               {t('blogSection.viewAll')}
-              <span aria-hidden="true" className="material-icons-outlined text-sm group-hover:translate-x-1 transition-transform">east</span>
+              <span aria-hidden="true" className="material-icons-outlined text-sm group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform rtl:-scale-x-100">east</span>
             </Link>
           </FadeUp>
         </div>

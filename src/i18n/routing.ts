@@ -3,7 +3,7 @@ import type { Locale } from "./dictionaries";
 export const SITE_URL = "https://saffronmorocco.com";
 
 /** English is served from the root; only these carry a URL prefix. */
-export const PREFIXED_LOCALES = ["fr", "es"] as const;
+export const PREFIXED_LOCALES = ["fr", "es", "ar"] as const;
 export type PrefixedLocale = (typeof PREFIXED_LOCALES)[number];
 
 export function isPrefixedLocale(v: string): v is PrefixedLocale {
@@ -61,6 +61,7 @@ export function alternatesFor(route: string) {
       "en": `${SITE_URL}${localePath(route, "en")}`,
       "fr": `${SITE_URL}${localePath(route, "fr")}`,
       "es": `${SITE_URL}${localePath(route, "es")}`,
+      "ar": `${SITE_URL}${localePath(route, "ar")}`,
       "x-default": `${SITE_URL}${localePath(route, "en")}`,
     },
   };

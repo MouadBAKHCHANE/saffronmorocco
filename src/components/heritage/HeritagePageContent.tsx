@@ -301,7 +301,7 @@ export default function HeritagePageContent() {
               side="left"
             >
               <FadeUp>
-                <p className="border-l-2 border-primary/30 pl-6 text-base font-light italic leading-relaxed text-on-surface-variant md:text-lg">
+                <p className="border-s-2 border-primary/30 ps-6 text-base font-light italic leading-relaxed text-on-surface-variant md:text-lg">
                   {t("heritagePage.precisionQuote")}
                 </p>
                 <div className="relative mt-6 aspect-[4/3] overflow-hidden rounded-sm shadow-xl">
