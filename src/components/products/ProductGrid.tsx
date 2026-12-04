@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import type { WPProduct, WPProductCategory } from "@/lib/types";
 import ProductCard from "./ProductCard";
@@ -46,6 +47,10 @@ export default function ProductGrid({
             .map((c) => c.id);
           return targetIds.some((id) => p.product_category.includes(id));
         });
+
+  // The wholesale selection is a page of its own (/bulk), not a WP product,
+  // so it's appended by hand under "All" and "Spice".
+  const showWholesale = activeFilter === null || activeFilter === "spice";
 
   return (
     <div>
@@ -101,7 +106,7 @@ export default function ProductGrid({
       </div>
 
       {/* Editorial product grid */}
-      {filtered.length === 0 ? (
+      {filtered.length === 0 && !showWholesale ? (
         <p className="py-24 text-center text-on-surface-variant font-light">
           {t("filters.noProducts")}
         </p>
@@ -129,6 +134,42 @@ export default function ProductGrid({
               </FadeUp>
             );
           })}
+          {showWholesale && (
+            <FadeUp delay={filtered.length * 0.05}>
+              <Link href={withLocale("/bulk", locale)} className="group block">
+                <div className="relative aspect-[4/5] overflow-hidden bg-surface-container-low rounded-sm mb-6 shadow-xl">
+                  <Image
+                    src="/images/bulk-selection.png"
+                    alt={`${t("bulk.titleBrand")} ${t("bulk.titleAccent")}`}
+                    fill
+                    className="object-cover transition-transform duration-[1500ms] group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                  <span className="absolute top-4 left-4 glass-effect px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.3em] text-on-surface border border-white/10 rounded-sm">
+                    1 kg+
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="font-headline text-xl md:text-2xl text-on-surface leading-snug italic group-hover:text-primary transition-colors">
+                    {t("bulk.titleBrand")} {t("bulk.titleAccent")}
+                  </h3>
+                  <p className="text-stone-500 text-sm font-light leading-relaxed line-clamp-2">
+                    {t("bulk.description")}
+                  </p>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 pt-4 border-t border-outline-variant/10">
+                    <span className="font-headline text-primary text-lg whitespace-nowrap">
+                      {t("bulk.cardVolume")}
+                    </span>
+                    <span className="text-primary text-[10px] font-bold uppercase tracking-widest whitespace-nowrap">
+                      {t("bulk.requestQuote")} →
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </FadeUp>
+          )}
         </div>
       )}
     </div>
