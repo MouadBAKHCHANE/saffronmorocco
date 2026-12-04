@@ -224,7 +224,9 @@ type Dictionary = {
     overline: string;
     titleBrand: string;
     titleAccent: string;
-    cardVolume: string;
+    cardTitle: string;
+    cardExcerpt: string;
+    from: string;
     selectQuantity: string;
     save: string;
     requestQuote: string;
@@ -698,7 +700,9 @@ const en: Dictionary = {
     overline: "Cooperative Collection",
     titleBrand: "iD BAKHCHANE",
     titleAccent: "Bulk Selection",
-    cardVolume: "Wholesale · 1 kg and up",
+    cardTitle: "Saffron Threads Business",
+    cardExcerpt: "Hand-picked threads in 50g, 100g, 250g and 500g pouches. For restaurants, retailers and distributors.",
+    from: "From",
     selectQuantity: "Select Quantity",
     save: "Save",
     requestQuote: "Request Wholesale Quote",
@@ -1156,7 +1160,9 @@ const fr: Dictionary = {
     overline: "Collection coopérative",
     titleBrand: "iD BAKHCHANE",
     titleAccent: "Sélection en gros",
-    cardVolume: "Vente en gros · 1 kg et plus",
+    cardTitle: "Saffron Threads Business",
+    cardExcerpt: "Filaments cueillis à la main en sachets de 50 g, 100 g, 250 g et 500 g. Pour restaurants, épiceries fines et distributeurs.",
+    from: "À partir de",
     selectQuantity: "Choisir la quantité",
     save: "Économisez",
     requestQuote: "Demander un devis grossiste",
@@ -1614,7 +1620,9 @@ const es: Dictionary = {
     overline: "Colección cooperativa",
     titleBrand: "iD BAKHCHANE",
     titleAccent: "Selección mayorista",
-    cardVolume: "Venta al por mayor · 1 kg o más",
+    cardTitle: "Saffron Threads Business",
+    cardExcerpt: "Hebras recolectadas a mano en bolsas de 50 g, 100 g, 250 g y 500 g. Para restaurantes, tiendas gourmet y distribuidores.",
+    from: "Desde",
     selectQuantity: "Seleccionar cantidad",
     save: "Ahorra",
     requestQuote: "Solicitar cotización mayorista",

@@ -5,13 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import FadeUp from "@/components/animations/FadeUp";
 import { useT } from "@/i18n/LocaleProvider";
+import { BULK_QUANTITIES } from "@/lib/bulk";
 
-const quantities = [
-  { id: "50g", label: "50g", price: 249, original: 320, descKey: "bulk.qty50Desc" },
-  { id: "100g", label: "100g", price: 449, original: 600, descKey: "bulk.qty100Desc" },
-  { id: "250g", label: "250g", price: 999, original: 1400, descKey: "bulk.qty250Desc" },
-  { id: "500g", label: "500g", price: 1849, original: 2700, descKey: "bulk.qty500Desc" },
-];
+const quantities = BULK_QUANTITIES;
 
 const SPEC_KEYS = [
   "bulk.spec1",

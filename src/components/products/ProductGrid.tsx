@@ -6,6 +6,7 @@ import Link from "next/link";
 import type { WPProduct, WPProductCategory } from "@/lib/types";
 import ProductCard from "./ProductCard";
 import { getProductImageForWeight } from "@/lib/product-images";
+import { BULK_FROM_PRICE } from "@/lib/bulk";
 import FadeUp from "@/components/animations/FadeUp";
 import { useT, useLocale } from "@/i18n/LocaleProvider";
 import { withLocale } from '@/i18n/routing';
@@ -140,30 +141,30 @@ export default function ProductGrid({
                 <div className="relative aspect-[4/5] overflow-hidden bg-surface-container-low rounded-sm mb-6 shadow-xl">
                   <Image
                     src="/images/bulk-selection.png"
-                    alt={`${t("bulk.titleBrand")} ${t("bulk.titleAccent")}`}
+                    alt={t("bulk.cardTitle")}
                     fill
                     className="object-cover transition-transform duration-[1500ms] group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                   <span className="absolute top-4 left-4 glass-effect px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.3em] text-on-surface border border-white/10 rounded-sm">
-                    1 kg+
+                    50–500g
                   </span>
                 </div>
 
                 <div className="space-y-3">
                   <h3 className="font-headline text-xl md:text-2xl text-on-surface leading-snug italic group-hover:text-primary transition-colors">
-                    {t("bulk.titleBrand")} {t("bulk.titleAccent")}
+                    {t("bulk.cardTitle")}
                   </h3>
                   <p className="text-stone-500 text-sm font-light leading-relaxed line-clamp-2">
-                    {t("bulk.description")}
+                    {t("bulk.cardExcerpt")}
                   </p>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 pt-4 border-t border-outline-variant/10">
-                    <span className="font-headline text-primary text-lg whitespace-nowrap">
-                      {t("bulk.cardVolume")}
+                  <div className="flex items-center justify-between pt-4 border-t border-outline-variant/10">
+                    <span className="font-headline text-primary text-lg">
+                      {t("bulk.from")} ${BULK_FROM_PRICE}
                     </span>
-                    <span className="text-primary text-[10px] font-bold uppercase tracking-widest whitespace-nowrap">
-                      {t("bulk.requestQuote")} →
+                    <span className="text-primary text-[10px] font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-500">
+                      {t("cta.discover")} →
                     </span>
                   </div>
                 </div>
