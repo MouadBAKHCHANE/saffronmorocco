@@ -4,20 +4,27 @@ import Link from 'next/link';
 import Image from 'next/image';
 import FadeUp from '@/components/animations/FadeUp';
 import ScaleIn from '@/components/animations/ScaleIn';
-import { useT } from '@/i18n/LocaleProvider';
+import { useT, useLocale } from '@/i18n/LocaleProvider';
+import { withLocale } from '@/i18n/routing';
+import SecondaryCta from '@/components/ui/SecondaryCta';
+import { categoryLabel, formatPostDate } from '@/lib/post-i18n';
 
 export interface BlogSectionPost {
   title: string;
   slug: string;
   excerpt: string;
   image: string;
-  category: string;
+  category: { slug: string; name: string };
+  /** ISO date, formatted per locale here */
   date: string;
-  readingTime: string;
+  readingMinutes: number;
+  /** title_<locale> / excerpt_<locale> translations (plain text excerpt or HTML) */
+  meta: Record<string, string | undefined>;
 }
 
 export default function BlogSection({ posts }: { posts: BlogSectionPost[] }) {
   const t = useT();
+  const { locale } = useLocale();
   return (
     <section className="py-24 bg-surface overflow-hidden">
       <div className="max-w-7xl mx-auto px-gutter">
@@ -34,19 +41,22 @@ export default function BlogSection({ posts }: { posts: BlogSectionPost[] }) {
             </FadeUp>
           </div>
           <FadeUp delay={0.2}>
-            <Link 
-              href="/blog" 
-              className="group flex items-center gap-4 text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant hover:text-primary transition-colors pb-2 border-b border-transparent hover:border-primary"
-            >
-              {t('blogSection.viewAll')}
-              <span aria-hidden="true" className="material-icons-outlined text-sm group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform rtl:-scale-x-100">east</span>
-            </Link>
+            <SecondaryCta href={withLocale("/blog", locale)}>{t('blogSection.viewAll')}</SecondaryCta>
           </FadeUp>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
-          {posts.map((post, i) => (
-            <Link key={post.title} href={`/blog/${post.slug}`} className="group block">
+          {posts.map((p, i) => {
+            const post = {
+              ...p,
+              title: (locale !== 'en' && p.meta[`title_${locale}`]) || p.title,
+              excerpt: ((locale !== 'en' && p.meta[`excerpt_${locale}`]) || p.excerpt).replace(/<[^>]+>/g, '').trim(),
+              category: categoryLabel(p.category, t),
+              date: formatPostDate(p.date, locale),
+              readingTime: `${p.readingMinutes} ${t('blogList.minRead')}`,
+            };
+            return (
+            <Link key={post.slug} href={withLocale(`/blog/${post.slug}`, locale)} className="group block">
               <FadeUp delay={i * 0.1}>
                 <ScaleIn>
                   <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden mb-8 shadow-xl">
@@ -86,7 +96,8 @@ export default function BlogSection({ posts }: { posts: BlogSectionPost[] }) {
                 </div>
               </FadeUp>
             </Link>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getPost, getPosts, getAllPostSlugs } from "@/lib/wordpress";
 import { decodeEntities } from "@/lib/schema";
+import { alternatesFor } from "@/i18n/routing";
 import BlogPostView from "@/components/blog/BlogPostView";
 
 type Props = {
@@ -26,9 +27,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: { absolute: decodeEntities(post.title.rendered) },
     description,
-    alternates: {
-      canonical: `/blog/${slug}`,
-    },
+    // hreflang to /ar/blog/<slug> only once the Arabic translation exists
+    alternates: post.meta?.content_ar
+      ? alternatesFor(`/blog/${slug}`)
+      : { canonical: `/blog/${slug}` },
     openGraph: {
       title: decodeEntities(post.title.rendered),
       description,

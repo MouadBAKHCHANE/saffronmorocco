@@ -5,7 +5,7 @@ const POUCH_IMAGE = "/images/pdt-pouch.png";
 export const VIAL_IMAGES = {
   "2g": "/images/pdt-2g.png",
   "5g": "/images/pdt-5g.png",
-  "10g": "/images/pdt-10g.png",
+  "10g": "/images/pdt-10g-official.png",
 } as const;
 
 function normalize(weight?: string): string {

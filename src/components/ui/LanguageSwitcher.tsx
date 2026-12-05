@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { LOCALES, LOCALE_FLAG, LOCALE_LABEL } from "@/i18n/dictionaries";
 import { useLocale } from "@/i18n/LocaleProvider";
-import { localePath, isPrefixedLocale, isLocalizedRoute } from "@/i18n/routing";
+import { localePath, isPrefixedLocale, hasLocale, routeLocales } from "@/i18n/routing";
 
 export default function LanguageSwitcher({ dark = false }: { dark?: boolean }) {
   const { locale, setLocale } = useLocale();
@@ -20,12 +20,14 @@ export default function LanguageSwitcher({ dark = false }: { dark?: boolean }) {
     const seg = pathname.split("/").filter(Boolean);
     const bare = "/" + (isPrefixedLocale(seg[0] ?? "") ? seg.slice(1) : seg).join("");
     const route = bare === "/" ? "" : bare;
-    if (isLocalizedRoute(route)) {
+    if (hasLocale(route, next)) {
       router.push(localePath(route, next));
-    } else {
-      // untranslated page (blog post, product): stay put, just set the UI language
-      setLocale(next);
+    } else if (routeLocales(route).length > 1) {
+      // page exists in some languages but not this one (e.g. /ar/blog → fr):
+      // go to the English version and show the interface in the chosen language
+      router.push(localePath(route, "en"));
     }
+    // English-only page (product): stay put, just set the UI language
     setLocale(next);
   };
   const [open, setOpen] = useState(false);

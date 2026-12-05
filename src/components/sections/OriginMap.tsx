@@ -17,23 +17,32 @@ export default function OriginMap() {
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.25fr] gap-12 lg:gap-16 items-center">
           {/* Map Left */}
-          <FadeIn className="relative aspect-square lg:aspect-auto lg:h-[70vh]">
+          {/* Each layer fades on its own. The map's black backdrop is only
+              hidden by mix-blend-lighten; fading a shared wrapper would make it
+              a stacking context (opacity < 1) and show the black square until
+              the fade ends. The blend sits on the fading layer itself so it
+              keeps blending with the section gray throughout. */}
+          <div className="relative aspect-square lg:aspect-auto lg:h-[70vh]">
             {/* Dark halo so the lightened map reads solid against the flowers */}
-            <div aria-hidden="true" className="absolute -inset-[10%] bg-[radial-gradient(closest-side,rgba(3,5,1,0.9),rgba(3,5,1,0.6)_60%,transparent)]" />
-            <Image
-              src={IMAGE_URLS.moroccoPremium}
-              alt="Premium 3D Map of Morocco highlighting Taliouine"
-              fill
-              priority
-              className="object-contain transform scale-110 transition-transform duration-1000 hover:scale-115 mix-blend-lighten"
-            />
+            <FadeIn className="absolute -inset-[10%] pointer-events-none">
+              <div aria-hidden="true" className="h-full w-full bg-[radial-gradient(closest-side,rgba(3,5,1,0.9),rgba(3,5,1,0.6)_60%,transparent)]" />
+            </FadeIn>
+            <FadeIn className="absolute inset-0 mix-blend-lighten">
+              <Image
+                src={IMAGE_URLS.moroccoPremium}
+                alt="Premium 3D Map of Morocco highlighting Taliouine"
+                fill
+                priority
+                className="object-contain transform scale-110 transition-transform duration-1000 hover:scale-115"
+              />
+            </FadeIn>
             {/* Legend/Location Label */}
-            <div className="absolute bottom-10 right-10 text-end border-e border-primary/40 pe-4 py-2">
+            <FadeIn className="absolute bottom-10 right-10 text-end border-e border-primary/40 pe-4 py-2">
               <p className="text-[10px] uppercase tracking-[0.4em] text-primary font-bold">{t('origin.originPoint')}</p>
               <h4 className="font-headline text-xl text-white italic">Taliouine</h4>
-              <p className="text-[10px] text-stone-300 mt-1 opacity-60">30.5284° N, 7.8920° W</p>
-            </div>
-          </FadeIn>
+              <p dir="ltr" className="text-[10px] text-stone-300 mt-1 opacity-60">30.5284° N, 7.8920° W</p>
+            </FadeIn>
+          </div>
 
           {/* Text Right - Editorial Layout */}
           <div className="space-y-5 max-w-2xl">

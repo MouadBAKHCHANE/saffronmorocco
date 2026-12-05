@@ -122,7 +122,7 @@ export default function Footer() {
               className="flex items-center gap-3 text-sm text-stone-300 transition-colors hover:text-primary"
             >
               <span aria-hidden="true" className="material-icons-outlined text-base text-stone-400">phone</span>
-              {CONTACT_INFO.phone}
+              <span dir="ltr">{CONTACT_INFO.phone}</span>
             </a>
             <a
               href={`mailto:${CONTACT_INFO.email}`}

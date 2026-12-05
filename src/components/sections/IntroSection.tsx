@@ -1,9 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import FadeUp from '@/components/animations/FadeUp';
 import { useT, useLocale } from '@/i18n/LocaleProvider';
-import { withLocale } from '@/i18n/routing';
+import { withLocale } from '@/i18n/routing';
+import SecondaryCta from '@/components/ui/SecondaryCta';
 
 /**
  * Crawlable editorial intro below the hero — the homepage's primary
@@ -34,21 +34,9 @@ export default function IntroSection() {
                 <p>{t('homeIntro.p2')}</p>
                 <p>{t('homeIntro.p3')}</p>
               </div>
-              <div className="mt-10 flex flex-wrap items-center gap-8">
-                <Link
-                  href={withLocale("/heritage", locale)}
-                  className="group flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-primary hover:text-on-surface transition-colors"
-                >
-                  {t('homeIntro.ctaHeritage')}
-                  <span aria-hidden="true" className="material-icons-outlined text-sm group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform rtl:-scale-x-100">east</span>
-                </Link>
-                <Link
-                  href={withLocale("/products", locale)}
-                  className="group flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant hover:text-primary transition-colors"
-                >
-                  {t('homeIntro.ctaProducts')}
-                  <span aria-hidden="true" className="material-icons-outlined text-sm group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform rtl:-scale-x-100">east</span>
-                </Link>
+              {/* "Shop Moroccan Saffron" lives in the hero as its main button */}
+              <div className="mt-10">
+                <SecondaryCta href={withLocale("/heritage", locale)}>{t('homeIntro.ctaHeritage')}</SecondaryCta>
               </div>
             </FadeUp>
           </div>

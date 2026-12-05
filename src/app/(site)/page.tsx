@@ -102,18 +102,20 @@ export default async function HomePage() {
 
   const blogPosts = latestPosts.map((p) => {
     const words = p.content.rendered.replace(/<[^>]+>/g, " ").split(/\s+/).length;
+    // Only the short fields go to the client; translated titles/excerpts
+    // ride along so BlogSection can show them on /ar (and /fr, /es when added).
+    const meta = Object.fromEntries(
+      Object.entries(p.meta ?? {}).filter(([k]) => /^(title|excerpt)_/.test(k))
+    );
     return {
       title: p.title.rendered.replace(/&#8217;/g, "'"),
       slug: p.slug,
       excerpt: p.excerpt.rendered.replace(/<[^>]+>/g, "").trim(),
       image: p._embedded?.["wp:featuredmedia"]?.[0]?.source_url ?? "",
-      category: p._embedded?.["wp:term"]?.[0]?.[0]?.name ?? "Saffron",
-      date: new Date(p.date).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      }),
-      readingTime: `${Math.max(1, Math.round(words / 200))} min read`,
+      category: p._embedded?.["wp:term"]?.[0]?.[0] ?? { slug: "", name: "Saffron" },
+      date: p.date,
+      readingMinutes: Math.max(1, Math.round(words / 200)),
+      meta,
     };
   });
 

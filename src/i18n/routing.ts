@@ -11,12 +11,12 @@ export function isPrefixedLocale(v: string): v is PrefixedLocale {
 }
 
 /**
- * Routes that exist in all three languages.
+ * Routes that exist in every language.
  *
- * Deliberately excludes /blog/* and /products/*: those carry article and
- * product copy that has never been translated (posts.json and products.json
- * have no *_fr / *_es fields), so publishing them under /fr would serve English
- * text on a French URL — duplicate content, not localisation.
+ * Deliberately excludes /blog/* and /products/*: their article and product
+ * copy isn't translated into every language, and publishing English text on a
+ * French URL is duplicate content, not localisation. The blog is the partial
+ * case: see BLOG_LOCALES.
  */
 export const LOCALIZED_ROUTES = [
   "",
@@ -39,6 +39,28 @@ export function isLocalizedRoute(path: string): path is LocalizedRoute {
   return (LOCALIZED_ROUTES as readonly string[]).includes(path);
 }
 
+/**
+ * The blog (/blog and /blog/<slug>) is translated into Arabic only: English
+ * at /blog, Arabic at /ar/blog. French and Spanish readers get English.
+ */
+export const BLOG_LOCALES: readonly Locale[] = ["en", "ar"];
+
+export function isBlogRoute(path: string): boolean {
+  return path === "/blog" || path.startsWith("/blog/");
+}
+
+/** Languages a route is published in (English-only routes return ["en"]). */
+export function routeLocales(path: string): readonly Locale[] {
+  if (isLocalizedRoute(path)) return ["en", ...PREFIXED_LOCALES];
+  if (isBlogRoute(path)) return BLOG_LOCALES;
+  return ["en"];
+}
+
+/** Whether `path` has a version in `locale`. */
+export function hasLocale(path: string, locale: Locale): boolean {
+  return routeLocales(path).includes(locale);
+}
+
 /** Path for a route in a locale: "" for en, "/fr/about" for fr. */
 export function localePath(route: string, locale: Locale): string {
   const clean = route === "/" ? "" : route;
@@ -52,20 +74,15 @@ export function localePath(route: string, locale: Locale): string {
  * makes the annotations reciprocal — Google ignores one-way hreflang.
  */
 export function alternatesFor(route: string) {
-  if (!isLocalizedRoute(route)) {
+  const locales = routeLocales(route);
+  if (locales.length === 1) {
     // English-only page: canonical only, no language alternates to claim.
     return { canonical: localePath(route, "en") };
   }
-  return {
-    canonical: localePath(route, "en"),
-    languages: {
-      "en": `${SITE_URL}${localePath(route, "en")}`,
-      "fr": `${SITE_URL}${localePath(route, "fr")}`,
-      "es": `${SITE_URL}${localePath(route, "es")}`,
-      "ar": `${SITE_URL}${localePath(route, "ar")}`,
-      "x-default": `${SITE_URL}${localePath(route, "en")}`,
-    },
-  };
+  const languages: Record<string, string> = {};
+  for (const l of locales) languages[l] = `${SITE_URL}${localePath(route, l)}`;
+  languages["x-default"] = `${SITE_URL}${localePath(route, "en")}`;
+  return { canonical: localePath(route, "en"), languages };
 }
 
 /** Same cluster, but canonical points at the localized URL. */
@@ -81,6 +98,6 @@ export function withLocale(href: string, locale: Locale): string {
   // query strings live on localized routes too (/fr/blog?category=…)
   const [path, query] = href.split("?");
   const normalized = path === "/" ? "" : path.replace(/\/$/, "");
-  if (!isLocalizedRoute(normalized)) return href; // untranslated: stay English
+  if (!hasLocale(normalized, locale)) return href; // untranslated: stay English
   return `/${locale}${normalized}${query ? `?${query}` : ""}` || `/${locale}`;
 }

@@ -1,12 +1,12 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
 import FadeUp from '@/components/animations/FadeUp';
 import FadeIn from '@/components/animations/FadeIn';
 import { IMAGE_URLS } from '@/lib/constants';
 import { useT, useLocale } from '@/i18n/LocaleProvider';
 import { withLocale } from '@/i18n/routing';
+import SecondaryCta from '@/components/ui/SecondaryCta';
 
 export default function HeritageSection() {
   const t = useT();
@@ -52,20 +52,7 @@ export default function HeritageSection() {
 
             <FadeUp delay={0.4}>
               <div className="mt-12">
-                <Link
-                  href={withLocale("/about", locale)}
-                  className="group relative inline-flex items-center gap-8 py-4 px-2"
-                >
-                  <span className="text-xs font-bold uppercase tracking-[0.3em] text-primary">
-                    {t('cta.learnMore')}
-                  </span>
-                  <div className="relative">
-                    <div className="w-12 h-px bg-primary/40 group-hover:w-20 transition-all duration-500" />
-                    <span aria-hidden="true" className="absolute -right-2 -top-[10px] material-icons-outlined text-sm text-primary group-hover:translate-x-8 transition-transform duration-500">
-                      arrow_forward
-                    </span>
-                  </div>
-                </Link>
+                <SecondaryCta href={withLocale("/about", locale)}>{t('cta.learnMore')}</SecondaryCta>
               </div>
             </FadeUp>
           </div>

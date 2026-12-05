@@ -6,6 +6,7 @@ import type {
 } from "./types";
 
 import postsData from "@/content/posts.json";
+import postsArData from "@/content/posts-ar.json";
 import productsData from "@/content/products.json";
 import categoriesData from "@/content/categories.json";
 import productCategoriesData from "@/content/product-categories.json";
@@ -19,7 +20,34 @@ import productCategoriesData from "@/content/product-categories.json";
 /* edits. Everything resolves locally — no network, no runtime 404s.    */
 /* ------------------------------------------------------------------ */
 
-const POSTS = postsData as unknown as WPPost[];
+/**
+ * Arabic translations, keyed by slug (built from src/content/posts-ar/*.json).
+ * Merged into post.meta as title_ar / excerpt_ar / content_ar, the same
+ * slots the fr/es translations use, so post-i18n picks them up.
+ */
+const POSTS_AR = postsArData as Record<
+  string,
+  { title: string; excerpt: string; content: string }
+>;
+
+const POSTS = (postsData as unknown as WPPost[]).map((p) => {
+  const ar = POSTS_AR[p.slug];
+  if (!ar) return p;
+  return {
+    ...p,
+    meta: {
+      ...p.meta,
+      title_ar: ar.title,
+      excerpt_ar: ar.excerpt,
+      content_ar: ar.content,
+    },
+  };
+});
+
+/** Slugs that have an Arabic version (served at /ar/blog/<slug>). */
+export async function getArabicPostSlugs(): Promise<string[]> {
+  return Object.keys(POSTS_AR);
+}
 const PRODUCTS = productsData as unknown as WPProduct[];
 const CATEGORIES = categoriesData as unknown as WPCategory[];
 const PRODUCT_CATEGORIES =

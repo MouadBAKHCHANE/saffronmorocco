@@ -593,3 +593,15 @@ html[lang="ar"] :is(h1, h2, h3, h4, h5, h6) {
 html[lang="ar"] body {
   line-height: 1.9;
 }
+
+/* Tiny labels: 8-12px suits tracked Latin capitals, but Arabic at that
+   size is unreadable (dots and joins blur). Raise the floor for Arabic only.
+   Attribute selectors also catch the responsive forms (md:text-[10px]).
+   Ordered small to large, so when an element carries two sizes
+   (text-[9px] md:text-[10px]) the larger floor wins. */
+html[lang="ar"] [class*="text-[8px]"] { font-size: 11px; }
+html[lang="ar"] [class*="text-[9px]"] { font-size: 11.5px; }
+html[lang="ar"] [class*="text-[10px]"] { font-size: 12px; }
+html[lang="ar"] [class*="text-[11px]"] { font-size: 13px; }
+html[lang="ar"] [class*="text-xs"],
+html[lang="ar"] [class*="text-caption"] { font-size: 13px; line-height: 1.7; }

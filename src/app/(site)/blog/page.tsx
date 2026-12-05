@@ -1,4 +1,5 @@
 import { ld, collectionPage, decodeEntities } from "@/lib/schema";
+import { alternatesFor } from "@/i18n/routing";
 import { Suspense } from "react";
 import Image from "next/image";
 import { getPosts, getCategories } from "@/lib/wordpress";
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     "saffron cooking guide",
     "real vs fake saffron",
   ],
-  alternates: { canonical: "/blog" },
+  alternates: alternatesFor("/blog"),
   openGraph: {
     title: "Saffron Guides, Recipes & Health Benefits",
     description:

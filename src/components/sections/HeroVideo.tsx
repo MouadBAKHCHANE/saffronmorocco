@@ -4,7 +4,9 @@ import { useState, useCallback, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import FadeUp from '@/components/animations/FadeUp';
 import { IMAGE_URLS } from '@/lib/constants';
-import { useT } from '@/i18n/LocaleProvider';
+import Link from 'next/link';
+import { useT, useLocale } from '@/i18n/LocaleProvider';
+import { withLocale } from '@/i18n/routing';
 
 const slides = [
   {
@@ -23,6 +25,7 @@ export default function HeroVideo() {
   const [current, setCurrent] = useState(0);
   const videoRef = useRef<HTMLVideoElement>(null);
   const t = useT();
+  const { locale } = useLocale();
 
   const prev = useCallback(
     () => setCurrent((c) => (c === 0 ? slides.length - 1 : c - 1)),
@@ -115,6 +118,15 @@ export default function HeroVideo() {
               <p className="mt-6 max-w-lg font-headline text-xl md:text-2xl italic leading-relaxed text-[#E8DDC8] drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
                 {t('hero.subtitle')}
               </p>
+            </FadeUp>
+
+            <FadeUp delay={0.4}>
+              <Link
+                href={withLocale('/products', locale)}
+                className="btn-primary mt-10 !px-10 !py-4 shadow-xl shadow-black/30"
+              >
+                {t('homeIntro.ctaProducts')}
+              </Link>
             </FadeUp>
           </div>
 

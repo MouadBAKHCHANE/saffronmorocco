@@ -7,13 +7,14 @@ import FadeUp from "@/components/animations/FadeUp";
 import WPContent from "@/components/ui/WPContent";
 import type { WPPost } from "@/lib/types";
 import { useLocale, useT } from "@/i18n/LocaleProvider";
-import { localizedTitle, localizedExcerpt, localizedContent } from "@/lib/post-i18n";
-
-const LOCALE_TO_DATE: Record<string, string> = {
-  en: "en-US",
-  fr: "fr-FR",
-  es: "es-ES",
-};
+import {
+  localizedTitle,
+  localizedExcerpt,
+  localizedContent,
+  categoryLabel,
+  formatPostDate,
+} from "@/lib/post-i18n";
+import { withLocale } from "@/i18n/routing";
 
 interface Props {
   post: WPPost;
@@ -26,16 +27,12 @@ export default function BlogPostView({ post, relatedPosts }: Props) {
 
   const featuredImage =
     post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ?? "";
-  const category = post._embedded?.["wp:term"]?.[0]?.[0]?.name ?? "";
+  const category = categoryLabel(post._embedded?.["wp:term"]?.[0]?.[0], t);
 
   const title = localizedTitle(post, locale);
   const content = localizedContent(post, locale);
 
-  const date = new Date(post.date).toLocaleDateString(LOCALE_TO_DATE[locale] ?? "en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const date = formatPostDate(post.date, locale);
 
   const wordCount = content.replace(/<[^>]+>/g, "").split(/\s+/).length;
   const readingTime = `${Math.max(1, Math.round(wordCount / 200))} ${t("blogList.minRead")}`;
@@ -55,17 +52,21 @@ export default function BlogPostView({ post, relatedPosts }: Props) {
         ) : (
           <div className="w-full h-full bg-[#1A1714]" />
         )}
-        <div className="absolute inset-0 bg-stone-900/40 backdrop-blur-[2px]" />
+        {/* Dark layers under the text: an even wash, a deeper pool behind
+            the title, and a band at the top so the header stays legible */}
+        <div className="absolute inset-0 bg-black/45 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_center,rgba(0,0,0,0.6)_0%,transparent_100%)]" />
+        <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/60 to-transparent" />
 
         <div className="relative z-10 max-w-4xl mx-auto px-gutter text-center text-white">
           <FadeUp>
             {category && (
-              <span className="text-primary text-[10px] font-bold tracking-[0.5em] uppercase mb-8 block">
+              <span className="text-primary brightness-150 text-[10px] font-bold tracking-[0.5em] uppercase mb-8 block">
                 {category}
               </span>
             )}
             <h1
-              className="font-headline text-5xl sm:text-7xl leading-tight mb-8"
+              className="font-headline text-5xl sm:text-7xl leading-tight mb-8 text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.5)]"
               dangerouslySetInnerHTML={{ __html: title }}
             />
             <div className="flex items-center justify-center gap-6 text-[10px] font-bold tracking-widest uppercase text-stone-300">
@@ -100,7 +101,7 @@ export default function BlogPostView({ post, relatedPosts }: Props) {
 
             <div className="mt-20 pt-12 border-t border-outline-variant/10">
               <Link
-                href="/blog"
+                href={withLocale("/blog", locale)}
                 className="inline-flex items-center gap-4 text-[10px] font-bold uppercase tracking-[0.3em] text-on-surface hover:text-primary transition-all group"
               >
                 <span aria-hidden="true" className="material-icons-outlined text-sm group-hover:-translate-x-2 rtl:group-hover:translate-x-2 transition-transform rtl:-scale-x-100">
@@ -124,13 +125,13 @@ export default function BlogPostView({ post, relatedPosts }: Props) {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
               {relatedPosts.map((p) => {
                 const img = p._embedded?.["wp:featuredmedia"]?.[0]?.source_url ?? "";
-                const cat = p._embedded?.["wp:term"]?.[0]?.[0]?.name ?? "";
+                const cat = categoryLabel(p._embedded?.["wp:term"]?.[0]?.[0], t);
                 const pTitle = localizedTitle(p, locale);
                 const pExcerpt = localizedExcerpt(p, locale).replace(/<[^>]+>/g, "").trim();
                 return (
                   <Link
                     key={p.slug}
-                    href={`/blog/${p.slug}`}
+                    href={withLocale(`/blog/${p.slug}`, locale)}
                     className="group block"
                   >
                     <div className="relative aspect-video rounded-sm overflow-hidden mb-6">

@@ -70,6 +70,7 @@ export default function ContactInfo() {
               <a
                 href={`tel:${CONTACT_INFO.phone.replace(/\s/g, "")}`}
                 className="text-on-surface-variant font-light transition-colors hover:text-primary"
+                dir="ltr"
               >
                 {CONTACT_INFO.phone}
               </a>

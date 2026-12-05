@@ -52,9 +52,11 @@ export default function HeroBanner({
 
       {/* Content */}
       <div className={`relative z-10 py-24 w-full h-full flex items-center justify-end px-gutter`}>
-        <div className={`w-full flex ${align === 'right' ? 'justify-end' : 'justify-center'}`}>
+        {/* "right" is physical: the block stays on the right in Arabic too,
+            so in RTL it uses the start side (which is the right). */}
+        <div className={`w-full flex ${align === 'right' ? 'justify-end rtl:justify-start' : 'justify-center'}`}>
           <FadeUp>
-            <div className={`space-y-6 max-w-5xl ${align === 'right' ? 'flex flex-col items-end' : 'flex flex-col items-center'}`}>
+            <div className={`space-y-6 max-w-5xl ${align === 'right' ? 'flex flex-col items-end rtl:items-start' : 'flex flex-col items-center'}`}>
               {overline && (
                 <div className="flex items-center gap-4 mb-2">
                   <div className="h-[1px] w-8 bg-primary/40" />
@@ -69,7 +71,7 @@ export default function HeroBanner({
                 ))}
               </h1>
               {subtitle && (
-                <div className="text-body-lg md:text-xl leading-relaxed text-stone-300 font-light opacity-90 text-end max-w-lg">
+                <div className="text-body-lg md:text-xl leading-relaxed text-stone-300 font-light opacity-90 text-end rtl:text-start max-w-lg">
                   {subtitle}
                 </div>
               )}

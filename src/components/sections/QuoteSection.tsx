@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import FadeUp from '@/components/animations/FadeUp';
 import { useT, useLocale } from '@/i18n/LocaleProvider';
-import { withLocale } from '@/i18n/routing';
+import { withLocale } from '@/i18n/routing';
+import SecondaryCta from '@/components/ui/SecondaryCta';
 
 export default function QuoteSection() {
   const t = useT();
@@ -25,17 +26,17 @@ export default function QuoteSection() {
           </blockquote>
         </FadeUp>
 
-        <FadeUp delay={0.2}>
-          <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            {t('quote.attribution')}
-          </p>
-        </FadeUp>
+        {t('quote.attribution') && (
+          <FadeUp delay={0.2}>
+            <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+              {t('quote.attribution')}
+            </p>
+          </FadeUp>
+        )}
 
         <FadeUp delay={0.3}>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-            <Link href={withLocale("/heritage", locale)} className="btn-secondary rounded-md">
-              {t('homeIntro.ctaHeritage')}
-            </Link>
+            <SecondaryCta href={withLocale("/heritage", locale)}>{t('homeIntro.ctaHeritage')}</SecondaryCta>
             <Link href={withLocale("/products", locale)} className="btn-primary rounded-md">
               {t('homeIntro.ctaProducts')}
             </Link>

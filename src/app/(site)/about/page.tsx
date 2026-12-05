@@ -8,7 +8,8 @@ import FadeIn from '@/components/animations/FadeIn';
 import ScaleIn from '@/components/animations/ScaleIn';
 import { IMAGE_URLS } from '@/lib/constants';
 import { useT, useLocale } from '@/i18n/LocaleProvider';
-import { withLocale } from '@/i18n/routing';
+import { withLocale } from '@/i18n/routing';
+import SecondaryCta from '@/components/ui/SecondaryCta';
 
 export default function AboutSaffronPage() {
   const t = useT();
@@ -65,7 +66,7 @@ export default function AboutSaffronPage() {
           </FadeUp>
           <FadeUp delay={0.2}>
             <h1 className="font-headline text-6xl sm:text-9xl text-white italic leading-[0.95]">
-              About <br/><span className="text-primary not-italic">Saffron</span>
+              {t('about.heroTitle')} <br/><span className="text-primary not-italic">{t('about.heroTitleAccent')}</span>
             </h1>
           </FadeUp>
           <FadeUp delay={0.4}>
@@ -233,13 +234,7 @@ export default function AboutSaffronPage() {
               >
                 {t('about.ctaShop')}
               </Link>
-              <Link
-                href={withLocale("/heritage", locale)}
-                className="group flex items-center gap-4 text-xs font-bold uppercase tracking-[0.2em] text-on-surface-variant hover:text-primary transition-colors"
-              >
-                {t('about.ctaHeritage')}
-                <span aria-hidden="true" className="material-icons-outlined text-sm group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform rtl:-scale-x-100">east</span>
-              </Link>
+              <SecondaryCta href={withLocale("/heritage", locale)}>{t('about.ctaHeritage')}</SecondaryCta>
             </div>
           </FadeUp>
         </div>

@@ -311,6 +311,9 @@ type Dictionary = {
   /* About page */
   about: {
     heroOverline: string;
+    /** Hero title, two lines: "About" / "Saffron" (accent) */
+    heroTitle: string;
+    heroTitleAccent: string;
     heroSubtitle: string;
     botanyTag: string;
     botanyTitle: string;
@@ -787,6 +790,8 @@ const en: Dictionary = {
   },
   about: {
     heroOverline: "Understanding & Excellence",
+    heroTitle: "About",
+    heroTitleAccent: "Saffron",
     heroSubtitle: "Discover the soul of Moroccan Red Gold, from its botanical secrets to the sacred terroir of Taliouine.",
     botanyTag: "Botany",
     botanyTitle: "The Enigma of Crocus Sativus",
@@ -1251,6 +1256,8 @@ const fr: Dictionary = {
   },
   about: {
     heroOverline: "Compréhension & Excellence",
+    heroTitle: "À propos du",
+    heroTitleAccent: "Safran",
     heroSubtitle: "Découvrez l'âme de l'Or Rouge marocain, de ses secrets botaniques au terroir sacré de Taliouine.",
     botanyTag: "Botanique",
     botanyTitle: "L'Énigme du Crocus Sativus",
@@ -1715,6 +1722,8 @@ const es: Dictionary = {
   },
   about: {
     heroOverline: "Comprensión y Excelencia",
+    heroTitle: "Sobre el",
+    heroTitleAccent: "Azafrán",
     heroSubtitle: "Descubre el alma del Oro Rojo marroquí, desde sus secretos botánicos hasta el sagrado terruño de Taliouine.",
     botanyTag: "Botánica",
     botanyTitle: "El Enigma del Crocus Sativus",

@@ -7,7 +7,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 
 export default function FloatingActions() {
-  const { locale } = useLocale();
+  const { locale, t } = useLocale();
+  // the side tab hugs the page's end edge: right in LTR, left in Arabic
+  const slide = locale === 'ar' ? -20 : 20;
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -50,10 +52,10 @@ export default function FloatingActions() {
 
           {/* Contact Button - Middle Right */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: slide }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 20 }}
-            className="fixed top-1/2 -translate-y-1/2 right-0 z-[100] lg:hidden"
+            exit={{ opacity: 0, x: slide }}
+            className="fixed top-1/2 -translate-y-1/2 end-0 z-[100] lg:hidden"
           >
             <Link
               href={withLocale("/contact", locale)}
@@ -64,7 +66,7 @@ export default function FloatingActions() {
                   mail
                 </span>
                 <span className="[writing-mode:vertical-rl] text-[10px] font-bold uppercase tracking-[0.3em] text-white">
-                  Contact
+                  {t('nav.contact')}
                 </span>
               </div>
             </Link>

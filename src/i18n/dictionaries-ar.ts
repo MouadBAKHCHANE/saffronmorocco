@@ -33,7 +33,7 @@ export const ar: Dictionary = {
     titleLine1: "زعفران مغربي",
     titleLine2: "فاخر",
     subtitle: "نقدّم ما تطلبه أرقى مطابخ العالم.",
-    ctaShop: "تسوّق المجموعة",
+    ctaShop: "المنتجات",
     ctaStory: "قصتنا",
   },
   homeIntro: {
@@ -213,7 +213,8 @@ export const ar: Dictionary = {
   quote: {
     text:
       "«نحن لا نحصد الزعفران فحسب؛ بل نحفظ نور أجدادنا وعبير جبالنا.»",
-    attribution: "عضوات تعاونية iD BAKHCHANE",
+    // empty: the attribution line is hidden on the Arabic site
+    attribution: "",
   },
   bulk: {
     overline: "مجموعة التعاونية",
@@ -291,6 +292,8 @@ export const ar: Dictionary = {
   },
   about: {
     heroOverline: "فهم وتميّز",
+    heroTitle: "عن",
+    heroTitleAccent: "الزعفران",
     heroSubtitle: "اكتشف روح الذهب الأحمر المغربي، من أسراره النباتية إلى أرض تالوين المباركة.",
     botanyTag: "علم النبات",
     botanyTitle: "لغز زهرة الزعفران",
@@ -310,7 +313,7 @@ export const ar: Dictionary = {
     wellnessTitleAccent: "وأسرار",
     wellnessDesc: "الزعفران أكثر بكثير من تابل؛ إنه علاج موروث يؤكد العلم الحديث فضائله الاستثنائية. وهو جسر بين حكمة الأجيال والتميّز الصيدلاني المعاصر.",
     ctaTagline: "التميّز في متناول ميسم.",
-    ctaShop: "تسوّق المجموعة",
+    ctaShop: "المنتجات",
     ctaHeritage: "تراثنا",
     moodSubtitle: "تنظيم المزاج",
     moodTitle: "الاكتئاب والقلق",
@@ -367,7 +370,7 @@ export const ar: Dictionary = {
     messageOnWhatsApp: "راسلنا على واتساب",
   },
   heritagePage: {
-    heroOverline: "على خطى أصول الذهب القرمزي",
+    heroOverline: "على خطى أصول الذهب الأحمر",
     heroTitle: "الرحلة",
     heroAccent: "الحرفية",
     cultivationStages: "المراحل من الأولى إلى السادسة: الزراعة",
@@ -425,8 +428,9 @@ export const ar: Dictionary = {
     sealedLegacy: "إرث مختوم",
     sealedLegacyDesc: "كل قارورة مختومة يدويًا لضمان الأصالة.",
     journeyComplete: "اكتملت الرحلة",
-    enterCollection: "ادخل إلى المجموعة",
-    journeyTagline: "عِش ذروة تراث تالوين",
+    enterCollection: "المنتجات",
+    // empty: the tagline under the button is hidden on the Arabic site
+    journeyTagline: "",
   },
   legal: {
     privacyTitle: "سياسة الخصوصية",

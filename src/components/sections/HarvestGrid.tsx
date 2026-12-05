@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import FadeUp from '@/components/animations/FadeUp';
@@ -8,6 +7,7 @@ import FadeIn from '@/components/animations/FadeIn';
 import { IMAGE_URLS } from '@/lib/constants';
 import { useT, useLocale } from '@/i18n/LocaleProvider';
 import { withLocale } from '@/i18n/routing';
+import SecondaryCta from '@/components/ui/SecondaryCta';
 
 export default function HarvestGrid() {
   const t = useT();
@@ -34,20 +34,7 @@ export default function HarvestGrid() {
           </FadeUp>
           <FadeUp delay={0.3}>
             <div className="mt-8">
-              <Link
-                href={withLocale("/heritage", locale)}
-                className="group relative inline-flex items-center gap-6 py-2"
-              >
-                <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-primary">
-                  {t('cta.discoverStory')}
-                </span>
-                <div className="relative">
-                  <div className="w-12 h-px bg-primary/40 group-hover:w-20 transition-all duration-500" />
-                  <span aria-hidden="true" className="absolute -right-2 -top-[10px] material-icons-outlined text-sm text-primary group-hover:translate-x-8 transition-transform duration-500">
-                    arrow_forward
-                  </span>
-                </div>
-              </Link>
+              <SecondaryCta href={withLocale("/heritage", locale)}>{t('cta.discoverStory')}</SecondaryCta>
             </div>
           </FadeUp>
         </div>

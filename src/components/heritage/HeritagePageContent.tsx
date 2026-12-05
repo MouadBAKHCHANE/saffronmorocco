@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useSpring } from "framer-motion";
@@ -87,8 +87,33 @@ function Milestone({
 export default function HeritagePageContent() {
   const t = useT();
   const { locale } = useLocale();
-  const road = useRef<HTMLOListElement | null>(null);
-  const { scrollYProgress } = useScroll({ target: road, offset: ["start 70%", "end 60%"] });
+  // The spine runs from the top of the road to the centre of the final ✓
+  // node, not to the bottom of the section: its length is measured, and
+  // re-measured whenever the layout changes (fonts, images, resize).
+  const roadWrap = useRef<HTMLDivElement | null>(null);
+  const endNode = useRef<HTMLDivElement | null>(null);
+  const spine = useRef<HTMLDivElement | null>(null);
+  const [spineHeight, setSpineHeight] = useState<number | null>(null);
+
+  useLayoutEffect(() => {
+    const wrap = roadWrap.current;
+    const end = endNode.current;
+    if (!wrap || !end) return;
+    const measure = () => {
+      const w = wrap.getBoundingClientRect();
+      // the node itself, not its grid cell: on mobile the cell stretches to
+      // the height of the text beside it
+      const e = (end.firstElementChild ?? end).getBoundingClientRect();
+      setSpineHeight(e.top + e.height / 2 - w.top);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(wrap);
+    return () => ro.disconnect();
+  }, []);
+
+  // progress follows the spine itself, so the fill lands on the ✓ node
+  const { scrollYProgress } = useScroll({ target: spine, offset: ["start 70%", "end 60%"] });
   const progress = useSpring(scrollYProgress, { stiffness: 80, damping: 24, mass: 0.4 });
 
   const cultivationSteps = [
@@ -120,19 +145,20 @@ export default function HeritagePageContent() {
             className="object-cover brightness-110"
           />
           <div className="pointer-events-none absolute left-0 right-0 top-0 h-48 bg-gradient-to-b from-black/80 via-black/30 to-transparent" />
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="h-[120%] w-[120%] bg-[radial-gradient(circle_at_center,_rgba(0,0,0,0.45)_0%,_transparent_60%)] opacity-80" />
-          </div>
+          {/* Dark layers under the title (same treatment as the article
+              headers): an even wash plus a deeper pool behind the text */}
+          <div className="pointer-events-none absolute inset-0 bg-black/40" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_center,rgba(0,0,0,0.6)_0%,transparent_100%)]" />
           <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-2/3 bg-gradient-to-t from-surface via-surface/40 to-transparent" />
         </div>
         <div className="relative z-10 max-w-4xl px-gutter text-center">
           <FadeUp>
-            <p className="mb-6 text-xs font-semibold uppercase tracking-[0.4em] text-primary">
+            <p className="mb-6 text-xs font-semibold uppercase tracking-[0.4em] text-primary brightness-150">
               {t("heritagePage.heroOverline")}
             </p>
           </FadeUp>
           <FadeUp delay={0.15}>
-            <h1 className="font-headline text-6xl italic leading-none tracking-tighter text-on-surface md:text-8xl lg:text-9xl">
+            <h1 className="font-headline text-6xl italic leading-none tracking-tighter text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.5)] md:text-8xl lg:text-9xl">
               {t("heritagePage.heroTitle")}{" "}
               <span className="not-italic text-primary">{t("heritagePage.heroAccent")}</span>
             </h1>
@@ -146,13 +172,22 @@ export default function HeritagePageContent() {
 
       {/* ── Roadmap ── */}
       <section className="relative bg-surface px-gutter pb-12 pt-4">
-        <div className="relative mx-auto max-w-7xl">
-          {/* spine: track + scroll-driven progress */}
-          <div aria-hidden="true" className="absolute bottom-0 left-5 top-0 w-px bg-outline-variant lg:left-1/2 lg:-translate-x-1/2">
+        <div ref={roadWrap} className="relative mx-auto max-w-7xl">
+          {/* spine: track + scroll-driven progress, ending on the ✓ node.
+              Mobile: on the node column's side (start, so right in Arabic);
+              desktop: centred. */}
+          <div
+            ref={spine}
+            aria-hidden="true"
+            style={spineHeight !== null ? { height: spineHeight } : undefined}
+            className={`absolute top-0 start-5 w-px bg-outline-variant lg:start-auto lg:left-1/2 lg:-translate-x-1/2 ${
+              spineHeight === null ? "bottom-0" : ""
+            }`}
+          >
             <motion.div style={{ scaleY: progress }} className="absolute inset-0 origin-top bg-primary" />
           </div>
 
-          <ol ref={road} className="relative m-0 list-none p-0">
+          <ol className="relative m-0 list-none p-0">
             {/* 01–06 · Cultivation */}
             <Milestone
               num="01–06"
@@ -329,7 +364,7 @@ export default function HeritagePageContent() {
 
             {/* Journey complete */}
             <li className="relative grid grid-cols-[2.5rem_1fr] gap-x-5 py-10 lg:grid-cols-[1fr_4rem_1fr] lg:gap-x-10 lg:py-14">
-              <div className="col-start-1 row-start-1 flex justify-center lg:col-start-2">
+              <div ref={endNode} className="col-start-1 row-start-1 flex justify-center lg:col-start-2">
                 <Node num="" filled />
               </div>
               <div className="col-start-2 row-start-1 lg:col-span-3 lg:col-start-1 lg:row-start-2 lg:mt-8 lg:text-center">
@@ -344,7 +379,9 @@ export default function HeritagePageContent() {
                       <span aria-hidden="true" className="material-icons-outlined transition-transform duration-500 group-hover:translate-x-2">trending_flat</span>
                     </Link>
                   </div>
-                  <p className="mt-10 text-[9px] font-light uppercase tracking-[0.5em] text-on-surface-variant">{t("heritagePage.journeyTagline")}</p>
+                  {t("heritagePage.journeyTagline") && (
+                    <p className="mt-10 text-[9px] font-light uppercase tracking-[0.5em] text-on-surface-variant">{t("heritagePage.journeyTagline")}</p>
+                  )}
                 </FadeUp>
               </div>
             </li>

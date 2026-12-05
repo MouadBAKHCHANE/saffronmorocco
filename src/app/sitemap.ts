@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getPosts, getProducts } from "@/lib/wordpress";
+import { getPosts, getProducts, getArabicPostSlugs } from "@/lib/wordpress";
 import { LOCALIZED_ROUTES, localePath } from "@/i18n/routing";
 
 const BASE_URL = "https://saffronmorocco.com";
@@ -8,9 +8,10 @@ const BASE_URL = "https://saffronmorocco.com";
 const STATIC_LASTMOD = new Date("2026-05-04");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, products] = await Promise.all([
+  const [posts, products, arabicSlugs] = await Promise.all([
     getPosts(1, 100),
     getProducts(),
+    getArabicPostSlugs(),
   ]);
 
   const newestContent = new Date(
@@ -75,6 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: newestContent,
       changeFrequency: "weekly",
       priority: 0.7,
+      alternates: { languages: { en: `${BASE_URL}/blog`, ar: `${BASE_URL}/ar/blog` } },
     },
     {
       url: `${BASE_URL}/contact`,
@@ -109,12 +111,42 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  /** English + Arabic pair for a blog path, when the Arabic version exists. */
+  const blogAlternates = (path: string) => ({
+    languages: {
+      en: `${BASE_URL}${path}`,
+      ar: `${BASE_URL}/ar${path}`,
+    },
+  });
+  const hasArabic = (slug: string) => arabicSlugs.includes(slug);
+
   const postPages: MetadataRoute.Sitemap = posts.map((p) => ({
     url: `${BASE_URL}/blog/${p.slug}`,
     lastModified: new Date(p.modified),
     changeFrequency: "monthly" as const,
     priority: 0.6,
+    ...(hasArabic(p.slug) && { alternates: blogAlternates(`/blog/${p.slug}`) }),
   }));
+
+  /** The blog is translated into Arabic only (/ar/blog, /ar/blog/<slug>). */
+  const arabicBlogPages: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE_URL}/ar/blog`,
+      lastModified: newestContent,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
+      alternates: blogAlternates("/blog"),
+    },
+    ...posts
+      .filter((p) => hasArabic(p.slug))
+      .map((p) => ({
+        url: `${BASE_URL}/ar/blog/${p.slug}`,
+        lastModified: new Date(p.modified),
+        changeFrequency: "monthly" as const,
+        priority: 0.5,
+        alternates: blogAlternates(`/blog/${p.slug}`),
+      })),
+  ];
 
   /**
    * Localized URLs. Each entry carries the full hreflang cluster so the
@@ -139,5 +171,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   return [
-    ...localizedPages,...staticPages, ...productPages, ...postPages];
+    ...localizedPages, ...staticPages, ...productPages, ...postPages, ...arabicBlogPages];
 }

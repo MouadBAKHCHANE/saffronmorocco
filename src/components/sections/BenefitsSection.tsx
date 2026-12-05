@@ -2,12 +2,12 @@
 
 import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { motion } from 'framer-motion';
 import FadeUp from '@/components/animations/FadeUp';
 import FadeIn from '@/components/animations/FadeIn';
 import { useT, useLocale } from '@/i18n/LocaleProvider';
 import { withLocale } from '@/i18n/routing';
+import SecondaryCta from '@/components/ui/SecondaryCta';
 
 const benefitKeys = [
   'benefits.depression',
@@ -79,20 +79,7 @@ export const BenefitsSection = () => {
         </div>
 
         <FadeUp delay={0.8}>
-          <Link
-            href={withLocale("/about", locale)}
-            className="group relative inline-flex items-center gap-8 py-4 px-2"
-          >
-            <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-white">
-              {t('cta.learnAboutSaffron')}
-            </span>
-            <div className="relative">
-              <div className="w-16 h-px bg-primary group-hover:w-24 transition-all duration-700" />
-              <span aria-hidden="true" className="absolute -right-2 -top-[10px] material-icons-outlined text-sm text-primary group-hover:translate-x-8 transition-transform duration-700">
-                arrow_forward
-              </span>
-            </div>
-          </Link>
+          <SecondaryCta href={withLocale("/about", locale)} onDark>{t('cta.learnAboutSaffron')}</SecondaryCta>
         </FadeUp>
       </div>
 

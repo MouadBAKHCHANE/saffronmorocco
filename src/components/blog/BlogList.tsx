@@ -7,18 +7,19 @@ import { useSearchParams } from "next/navigation";
 import FadeUp from "@/components/animations/FadeUp";
 import type { WPPost, WPCategory } from "@/lib/types";
 import { useT, useLocale } from "@/i18n/LocaleProvider";
-import { localizedTitle, localizedExcerpt } from "@/lib/post-i18n";
+import {
+  localizedTitle,
+  localizedExcerpt,
+  localizedContent,
+  categoryLabel,
+  formatPostDate,
+} from "@/lib/post-i18n";
+import { withLocale } from "@/i18n/routing";
 
 interface BlogListProps {
   posts: WPPost[];
   categories: WPCategory[];
 }
-
-const LOCALE_TO_DATE: Record<string, string> = {
-  en: "en-US",
-  fr: "fr-FR",
-  es: "es-ES",
-};
 
 export default function BlogList({ posts, categories }: BlogListProps) {
   const searchParams = useSearchParams();
@@ -74,7 +75,7 @@ export default function BlogList({ posts, categories }: BlogListProps) {
                   : "text-stone-400 hover:text-on-surface"
               }`}
             >
-              {cat.name}
+              {categoryLabel(cat, t)}
               {activeCategory === cat.id && (
                 <span className="absolute bottom-0 left-0 w-full h-0.5 bg-primary" />
               )}
@@ -94,18 +95,13 @@ export default function BlogList({ posts, categories }: BlogListProps) {
             {filteredPosts.map((post, i) => {
               const featuredImage =
                 post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ?? "";
-              const category =
-                post._embedded?.["wp:term"]?.[0]?.[0]?.name ?? "";
+              const category = categoryLabel(post._embedded?.["wp:term"]?.[0]?.[0], t);
               const title = localizedTitle(post, locale);
               const excerpt = localizedExcerpt(post, locale)
                 .replace(/<[^>]+>/g, "")
                 .trim();
-              const date = new Date(post.date).toLocaleDateString(LOCALE_TO_DATE[locale] ?? "en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              });
-              const wordCount = post.content.rendered
+              const date = formatPostDate(post.date, locale);
+              const wordCount = localizedContent(post, locale)
                 .replace(/<[^>]+>/g, "")
                 .split(/\s+/).length;
               const readingTime = `${Math.max(1, Math.round(wordCount / 200))} ${t("blogList.minRead")}`;
@@ -113,7 +109,7 @@ export default function BlogList({ posts, categories }: BlogListProps) {
               return (
                 <Link
                   key={post.slug}
-                  href={`/blog/${post.slug}`}
+                  href={withLocale(`/blog/${post.slug}`, locale)}
                   className="group block"
                 >
                   <FadeUp delay={i * 0.1}>
