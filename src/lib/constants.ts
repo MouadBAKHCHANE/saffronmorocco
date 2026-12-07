@@ -65,6 +65,8 @@ export const IMAGE_URLS = {
   moroccoMap: `${BASE}/morocco-map.png`,
   taliouineMap: `${BASE}/taliouine-map.png`,
   moroccoPremium: `${BASE}/morocco-map-premium2.webp`,
+  // same render with the black backdrop cut out (transparent), for light sections
+  moroccoCutout: `${BASE}/morocco-map-cutout.webp`,
   qualityLab: `${BASE}/labo.webp`,
   productsHero: `${BASE}/hero-products.webp`,
   iconManual: '/manual_precision_icon_v2_png_1776039248513-removebg-preview.png',
